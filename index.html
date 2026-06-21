@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YES — A community you can join your way.</title>
+  <meta name="description" content="YES helps people find connection, community, events, resources, and support in ways that feel clear, flexible, and low pressure.">
+  <meta property="og:title" content="YES — A community you can join your way.">
+  <meta property="og:description" content="Designed with neurodivergent accessibility in mind, YES is open to anyone who wants calmer, clearer ways to connect and participate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20260621-status-panel">
+<style>
+/* ── index.html mobile ── */
+@media (max-width: 768px) {
+  .hero__title { font-size: clamp(2rem, 7vw, 3.5rem); }
+  .comparison-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 0.5rem; }
+}
+@media (max-width: 480px) {
+  .hero__title { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="YES home">
+          YES<span class="nav__logo-dot"></span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li><a href="how-it-works.html" class="nav__link">How It Works</a></li>
+          <li><a href="whats-on.html" class="nav__link">What's On</a></li>
+          <li><a href="calendar.html" class="nav__link">Calendar</a></li><li><a href="community.html" class="nav__link">Community</a></li><li><a href="profiles.html" class="nav__link">Profiles</a></li><li><a href="explore.html" class="nav__link">Explore</a></li><li><a href="first-time.html" class="nav__link">First Time?</a></li>
+          <li><a href="resources.html" class="nav__link">Resources</a></li>
+        </ul>
+        <div class="nav__actions">
+          <a href="contact.html" class="btn btn--primary" aria-label="Ask YES a question">Ask a Question</a>
+          <button class="nav__hamburger" aria-label="Open menu" aria-expanded="false" id="menuBtn">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="index.html" class="mobile-nav__link">Home</a>
+    <a href="how-it-works.html" class="mobile-nav__link">How It Works</a>
+    <a href="whats-on.html" class="mobile-nav__link">What's On</a>
+    <a href="calendar.html" class="mobile-nav__link">Calendar</a><a href="community.html" class="mobile-nav__link">Community</a><a href="profiles.html" class="mobile-nav__link">Profiles</a><a href="explore.html" class="mobile-nav__link">Explore</a><a href="ways-to-join.html" class="mobile-nav__link">Ways to Join In</a>
+    <a href="first-time.html" class="mobile-nav__link">First Time?</a>
+    <a href="resources.html" class="mobile-nav__link">Resources</a>
+    <a href="contact.html" class="mobile-nav__link text-lavender">Ask a Question →</a>
+  </div>
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__grid-lines" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__inner">
+
+          <!-- Content -->
+          <div class="hero__content">
+            <div class="hero__eyebrow">
+              <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+              Browse first · join when you're ready
+            </div>
+
+            <h1 class="hero__title" id="hero-title">
+              A community<br>
+              you can join<br>
+              <em>your way.</em>
+            </h1>
+
+            <p class="hero__lead">
+              Find events, resources, and people that make connection feel clearer, calmer, and less pressured. YES is designed with neurodivergent accessibility in mind, and open to anyone who values flexible ways to participate. No diagnosis is required.
+            </p>
+
+            <div class="hero__actions">
+              <a href="whats-on.html" class="btn btn--primary btn--large">
+                See what's on
+              </a>
+              <a href="first-time.html" class="btn btn--ghost btn--large">
+                First time here?
+              </a>
+            </div>
+
+            <p class="hero__note">Browse first · no diagnosis required · attend quietly · bring someone with you · leave early if you need to</p>
+          </div>
+
+          <!-- UI Mockup -->
+          <div class="mockup-wrapper" aria-label="YES app interface preview" role="img">
+
+            <!-- Floating reminder card (top right) -->
+            <div class="mockup-reminder" aria-hidden="true">
+              <div class="mockup-reminder__tag">
+                <span class="mockup-reminder__tag-dot"></span>
+                Gentle Reminder
+              </div>
+              <p class="mockup-reminder__text">"Marcus's invite is still there — whenever you're ready."</p>
+              <p class="mockup-reminder__sub">5 days ago · No rush.</p>
+            </div>
+
+            <!-- Main phone mockup -->
+            <div class="mockup-phone" aria-hidden="true">
+              <div class="mockup-phone__bar">
+                <span class="mockup-phone__logo">YES</span>
+                <div class="mockup-energy" aria-label="3 of 5 energy">
+                  <span class="mockup-energy__dot active"></span>
+                  <span class="mockup-energy__dot active"></span>
+                  <span class="mockup-energy__dot active"></span>
+                  <span class="mockup-energy__dot"></span>
+                  <span class="mockup-energy__dot"></span>
+                </div>
+              </div>
+
+              <div class="mockup-phone__body">
+                <div class="mockup-card">
+                  <div class="mockup-card__header">
+                    <div class="mockup-avatar" aria-hidden="true">M</div>
+                    <span class="mockup-card__name">Marcus</span>
+                    <span class="mockup-card__time">just now</span>
+                  </div>
+                  <p class="mockup-card__message">
+                    "Considering a small virtual watch party for the new Marvel movie — relaxed vibes, cameras/mics optional."
+                  </p>
+                  <div class="mockup-responses">
+                    <div class="mockup-btn mockup-btn--yes">✓ I'm in!</div>
+                    <div class="mockup-btn mockup-btn--maybe">↩ Maybe Another Time</div>
+                    <div class="mockup-btn mockup-btn--remind">Remind Me Later</div>
+                  </div>
+                  <p class="mockup-no-pressure">No ghost. No rejection. Just softer options.</p>
+                </div>
+
+                <div class="mockup-card" style="padding: 10px 14px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <div class="mockup-avatar" style="background: linear-gradient(135deg, var(--sage), var(--sky)); font-size:10px;">S</div>
+                    <div>
+                      <div style="font-size:11px; color:var(--text); font-weight:500;">Simone suggested</div>
+                      <div style="font-size:11px; color:var(--text-muted);">Board games evening — low key</div>
+                    </div>
+                    <span style="margin-left:auto; font-size:10px; background:var(--sage-dim); color:var(--sage); border:1px solid var(--sage-border); padding:3px 8px; border-radius:20px;">Remind me</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Energy card (bottom left) -->
+            <div class="mockup-energy-card" aria-hidden="true">
+              <div class="mockup-energy-card__label">Your energy today</div>
+              <div class="mockup-energy-dots">
+                <span class="on"></span>
+                <span class="on"></span>
+                <span class="on"></span>
+                <span class="off"></span>
+                <span class="off"></span>
+              </div>
+              <p class="mockup-energy-card__text">Medium. Good time to browse, lower pressure to respond.</p>
+            </div>
+
+          </div><!-- /mockup-wrapper -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST PANEL -->
+    <section class="trust-strip" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="trust-strip__inner">
+          <div class="trust-strip__intro">
+            <p class="label label--sage">Built for steadier connection</p>
+            <h2 id="trust-title">The small things that make YES feel safer.</h2>
+          </div>
+
+          <div class="trust-grid" role="list">
+            <div class="trust-item" role="listitem">
+              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 18a8 8 0 100-16 8 8 0 000 16z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="trust-item__text">Neuroinclusive, no diagnosis required</span>
+            </div>
+
+            <div class="trust-item" role="listitem">
+              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3" y="11" width="14" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 11V7a4 4 0 018 0v4" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span class="trust-item__text">Your data stays yours</span>
+            </div>
+
+            <div class="trust-item" role="listitem">
+              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2L12.39 7.26L18 8.11L14 12L15.18 18L10 15.27L4.82 18L6 12L2 8.11L7.61 7.26L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="trust-item__text">No algorithmic pressure</span>
+            </div>
+
+            <div class="trust-item" role="listitem">
+              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 6h14M3 10h14M3 14h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="trust-item__text">Async by design</span>
+            </div>
+
+            <div class="trust-item" role="listitem">
+              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="trust-item__text">No dark patterns, ever</span>
+            </div>
+
+            <div class="trust-item" role="listitem">
+              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 5h14v10H3zM7 5V3h6v2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M7 10h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="trust-item__text">Zero follower counts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="today-panel" aria-labelledby="today-title">
+      <div class="container">
+        <div class="today-panel__inner">
+          <div>
+            <p class="label label--accent">What you can do here today</p>
+            <h2 id="today-title">YES is currently a pilot preview with example listings and email-based interest.</h2>
+          </div>
+          <div class="today-panel__actions" role="list">
+            <a href="whats-on.html" role="listitem">Browse example events</a>
+            <a href="explore.html" role="listitem">Explore mock profiles</a>
+            <a href="contact.html" role="listitem">Ask a question</a>
+            <a href="early-access.html" role="listitem">Join the pilot list</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--small" id="pilot-faq" aria-labelledby="pilot-faq-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="label label--sage section-header__eyebrow">Pilot FAQ</p>
+          <h2 class="display-3 section-header__title" id="pilot-faq-title">What is real, what is example, and what happens next?</h2>
+          <p class="section-header__lead">YES is being shown as a pilot preview. These answers keep the current stage clear without making you read the whole site first.</p>
+        </div>
+        <div class="faq-grid reveal">
+          <article class="faq-card">
+            <h3 class="faq-card__title">Is YES live right now?</h3>
+            <p class="faq-card__text">YES is currently a pilot preview using example listings and email-based interest. It shows the service model before full accounts, payments, live RSVPs, or public member search are switched on.</p>
+          </article>
+          <article class="faq-card">
+            <h3 class="faq-card__title">Are the events real?</h3>
+            <p class="faq-card__text">The listings are examples of the detail YES expects from events: cost, location, noise, group size, structure, support people, photos, and what interest means.</p>
+          </article>
+          <article class="faq-card">
+            <h3 class="faq-card__title">Are the profiles public people?</h3>
+            <p class="faq-card__text">No. The profiles are mock examples. They show how YES could present preferences and access context without follower counts, dating-style ranking, or pressure to disclose a diagnosis.</p>
+          </article>
+          <article class="faq-card">
+            <h3 class="faq-card__title">What happens if I click "I'm interested"?</h3>
+            <p class="faq-card__text">It opens an email draft to YES. It does not reserve a place unless an event clearly says RSVP is required. YES replies with practical information first and only shares details with a host when needed.</p>
+          </article>
+          <article class="faq-card">
+            <h3 class="faq-card__title">Can I ask without joining?</h3>
+            <p class="faq-card__text">Yes. Questions are a valid first step. You can ask about access, support people, photos, arrival, leaving early, online options, or whether YES is likely to suit you.</p>
+          </article>
+          <article class="faq-card">
+            <h3 class="faq-card__title">Do I need a diagnosis?</h3>
+            <p class="faq-card__text">No. YES is designed with neurodivergent access in mind, but it is open to anyone who benefits from clearer expectations and more manageable ways to participate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--small" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="label label--accent section-header__eyebrow">Simple Path</p>
+          <h2 class="display-3 section-header__title" id="journey-title">I'm new. What happens first?</h2>
+          <p class="section-header__lead">You can move through YES in small steps. Nothing here requires an immediate commitment.</p>
+        </div>
+        <div class="journey-strip reveal">
+          <article class="journey-step"><span>1</span><h3>Start gently</h3><p>Use the First Time guide to check if YES feels like a fit.</p></article>
+          <article class="journey-step"><span>2</span><h3>Browse events</h3><p>Read access notes, group size, noise level, structure, and support-person details.</p></article>
+          <article class="journey-step"><span>3</span><h3>Ask a question</h3><p>Send a low-pressure question before deciding, especially if an access detail is missing.</p></article>
+          <article class="journey-step"><span>4</span><h3>Attend, save, or maybe</h3><p>Join quietly, bring someone where suitable, save for later, or choose Maybe Another Time.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY + HOW -->
+    <section class="section section--raised home-tight" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="label label--accent section-header__eyebrow">Why YES Exists</p>
+          <h2 class="display-3 section-header__title" id="problem-title">
+            Community can feel harder than it needs to.
+          </h2>
+          <p class="section-header__lead">
+            Some people need clear details before they show up. Some want quiet options. Some need to browse for a while before joining in. YES makes those needs normal, visible, and easy to respect.
+          </p>
+        </div>
+
+        <div class="problem-grid home-problem-grid">
+          <div class="problem-card reveal reveal-delay-1">
+            <span class="problem-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <h3 class="problem-card__title">Unclear expectations</h3>
+            <p class="problem-card__text">Event listings should say what the room feels like, how structured it is, whether you can leave early, and whether listening quietly is okay.</p>
+          </div>
+
+          <div class="problem-card reveal reveal-delay-2">
+            <span class="problem-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+            <h3 class="problem-card__title">Join now or disappear</h3>
+            <p class="problem-card__text">YES makes room for maybe, later, online first, bring someone, ask a question, or come back when you have more capacity.</p>
+          </div>
+
+          <div class="problem-card reveal reveal-delay-3">
+            <span class="problem-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-4 6-4 6 8 12 4"/><path d="M2 18s3-4 6-4 6 8 12 4"/></svg></span>
+            <h3 class="problem-card__title">Overwhelming spaces</h3>
+            <p class="problem-card__text">Busy rooms, vague plans, unexpected photos, loud venues, and hidden social rules can make good events feel inaccessible.</p>
+          </div>
+        </div>
+
+        <div class="home-rhythm reveal">
+          <div class="home-rhythm__intro">
+            <p class="label label--sage">How YES Works</p>
+            <h3>A gentler rhythm of connection.</h3>
+            <p>YES gives people clear, practical ways to explore community without having to commit before they feel ready.</p>
+          </div>
+          <div class="home-rhythm__steps" aria-label="YES participation steps">
+            <div class="home-rhythm__step"><span>1</span><strong>Browse</strong><p>Start with events, resources, or the first-time guide.</p></div>
+            <div class="home-rhythm__step"><span>2</span><strong>Understand</strong><p>Check noise, group size, structure, access, and RSVP details.</p></div>
+            <div class="home-rhythm__step"><span>3</span><strong>Join your way</strong><p>Attend quietly, ask first, bring someone, or save it for later.</p></div>
+          </div>
+          <a href="how-it-works.html" class="btn-arrow">See how it works &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DEPTH -->
+    <section class="section section--card home-tight" aria-labelledby="settings-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="label label--sage section-header__eyebrow">What Changes In Practice</p>
+          <h2 class="display-3 section-header__title" id="settings-title">YES gives people settings, not just slogans.</h2>
+          <p class="section-header__lead">The product idea is simple: let people show capacity, control visibility, and respond without turning silence into social damage.</p>
+        </div>
+
+        <div class="settings-showcase reveal">
+          <div class="settings-panel" aria-label="Example YES social battery settings">
+            <div class="settings-panel__header">
+              <div>
+                <p class="label label--accent">Today</p>
+                <h3>Social battery</h3>
+              </div>
+              <span class="settings-panel__status">Medium</span>
+            </div>
+
+            <div class="battery-control" aria-label="Social battery set to three out of five">
+              <span class="battery-control__bar active"></span>
+              <span class="battery-control__bar active"></span>
+              <span class="battery-control__bar active"></span>
+              <span class="battery-control__bar"></span>
+              <span class="battery-control__bar"></span>
+            </div>
+
+            <div class="settings-list">
+              <div class="settings-row">
+                <span>Show me lower-energy options first</span>
+                <strong>On</strong>
+              </div>
+              <div class="settings-row">
+                <span>Pause new invites when battery is low</span>
+                <strong>On</strong>
+              </div>
+              <div class="settings-row">
+                <span>Let others know delayed replies are normal</span>
+                <strong>Friends only</strong>
+              </div>
+              <div class="settings-row">
+                <span>Resurface saved plans</span>
+                <strong>When energy improves</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-outcomes">
+            <article class="settings-outcome">
+              <span>1</span>
+              <h3>Events change order</h3>
+              <p>Low-capacity days show quieter, smaller, online, or nearby options first.</p>
+            </article>
+            <article class="settings-outcome">
+              <span>2</span>
+              <h3>Invites hold context</h3>
+              <p>Maybe Another Time keeps the invite alive without forcing a yes or a no.</p>
+            </article>
+            <article class="settings-outcome">
+              <span>3</span>
+              <h3>Profiles reduce guessing</h3>
+              <p>People can share preferences without disclosing a diagnosis or history.</p>
+            </article>
+            <article class="settings-outcome">
+              <span>4</span>
+              <h3>Hosts get better signals</h3>
+              <p>Questions and access notes help hosts improve events before anyone arrives.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="home-link-row">
+          <a href="profiles.html" class="btn btn--primary btn--large">See profile settings</a>
+          <a href="first-time.html" class="btn btn--ghost btn--large">Start with First Time</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT WALKTHROUGH -->
+    <section class="section section--card section--small home-tight" aria-labelledby="walkthrough-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="label label--accent section-header__eyebrow">A Plan Moving Through YES</p>
+          <h2 class="display-3 section-header__title" id="walkthrough-title">What actually happens after someone finds a plan.</h2>
+          <p class="section-header__lead">A real service has state changes. This is how one quiet craft session could move from browse, to interest, to maybe later, without anyone having to guess what silence means.</p>
+        </div>
+
+        <div class="walkthrough-grid reveal">
+          <article class="walkthrough-phone" aria-label="Example event state in YES">
+            <div class="walkthrough-phone__bar">
+              <span>YES</span>
+              <strong>Craft table</strong>
+            </div>
+            <div class="walkthrough-event">
+              <p class="label label--sage">Quiet creative session</p>
+              <h3>Bring a half-finished thing</h3>
+              <p>Small table, simple materials, no expectation to finish, and permission to sit quietly.</p>
+              <div class="walkthrough-event__facts">
+                <span>Noise: low</span>
+                <span>Group: 4-8</span>
+                <span>Cost: free</span>
+                <span>Photos: ask first</span>
+              </div>
+            </div>
+            <div class="walkthrough-actions" aria-label="Example response actions">
+              <span class="walkthrough-action walkthrough-action--primary">I'm interested</span>
+              <span class="walkthrough-action">Ask a question</span>
+              <span class="walkthrough-action">Save for later</span>
+              <span class="walkthrough-action walkthrough-action--soft">Maybe Another Time</span>
+            </div>
+            <div class="walkthrough-state">
+              <strong>Current state</strong>
+              <p>Saved. Resurface when social battery is medium or higher.</p>
+            </div>
+          </article>
+
+          <div class="walkthrough-steps">
+            <article class="walkthrough-step">
+              <span>1</span>
+              <div>
+                <h3>Ari checks the context</h3>
+                <p>The listing answers the things people usually have to ask: noise, group size, structure, cost, photos, support people, and whether leaving early is okay.</p>
+              </div>
+            </article>
+            <article class="walkthrough-step">
+              <span>2</span>
+              <div>
+                <h3>Interest does not book a place</h3>
+                <p>YES separates curiosity from commitment. The host sees aggregate interest, not a public promise that Ari will attend.</p>
+              </div>
+            </article>
+            <article class="walkthrough-step">
+              <span>3</span>
+              <div>
+                <h3>Questions stay practical</h3>
+                <p>If Ari asks about access, the message goes to the YES inbox first. Only useful event details are passed on where needed.</p>
+              </div>
+            </article>
+            <article class="walkthrough-step">
+              <span>4</span>
+              <div>
+                <h3>Maybe keeps the door open</h3>
+                <p>Maybe Another Time marks warmth without urgency. The plan can come back later without guilt, unread counts, or social penalty.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-block cta-block--gradient" aria-labelledby="cta-title">
+      <div class="container--tight">
+        <p class="label label--accent cta-block__eyebrow">Start gently</p>
+        <h2 class="cta-block__title" id="cta-title">
+          Start wherever<br><em>feels easiest.</em>
+        </h2>
+        <p class="cta-block__lead">
+          Browse events, read what to expect, save something for later, or ask a question before deciding.
+        </p>
+
+        <div class="cta-actions">
+          <a href="calendar.html" class="btn btn--primary btn--large">Browse events</a>
+          <a href="contact.html" class="btn btn--ghost btn--large">Ask a question</a>
+        </div>
+
+        <p class="cta-block__note mt-3">
+          No pressure to sign up · support people welcome where event conditions allow
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__brand-logo">YES<span style="color:var(--lavender)">.</span></a>
+          <p class="footer__brand-tagline">Connection without pressure. Designed with neurodivergent accessibility in mind, open to anyone who values flexible ways to participate.</p>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Product</p>
+          <ul class="footer__links" role="list">
+            <li><a href="how-it-works.html" class="footer__link">How It Works</a></li>
+            <li><a href="features.html" class="footer__link">Features</a></li>
+            <li><a href="early-access.html" class="footer__link">Early Access</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Who It's For</p>
+          <ul class="footer__links" role="list">
+            <li><a href="for-who.html#adhd" class="footer__link">ADHD</a></li>
+            <li><a href="for-who.html#autism" class="footer__link">Autism</a></li>
+            <li><a href="for-who.html#social-anxiety" class="footer__link">Social Anxiety</a></li>
+            <li><a href="for-who.html#executive-dysfunction" class="footer__link">Executive Dysfunction</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Company</p>
+          <ul class="footer__links" role="list">
+            <li><a href="mission.html" class="footer__link">Our Mission</a></li>
+            <li><a href="mission.html#values" class="footer__link">Our Values</a></li>
+            <li><a href="accessibility.html" class="footer__link">Accessibility</a></li>
+            <li><a href="privacy.html" class="footer__link">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2025 YES.com · All rights reserved</p>
+        <div class="footer__bottom-links">
+          <a href="privacy.html" class="footer__bottom-link">Privacy Policy</a>
+          <a href="terms.html" class="footer__bottom-link">Terms of Service</a>
+          <a href="accessibility.html" class="footer__bottom-link">Accessibility Statement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screen reader only styles -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <script>
+    // Nav scroll behaviour
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Ticker duplicate for seamless loop
+    const ticker = document.querySelector('.ticker');
+    if (ticker) {
+      ticker.innerHTML += ticker.innerHTML;
+    }
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

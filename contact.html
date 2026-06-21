@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask a Question — YES</title>
+  <meta name="description" content="Ask YES a low-pressure question about events, accessibility, support people, online options, resources, or partnerships.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20260621-status-panel">
+</head>
+<body>
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation"><div class="container"><div class="nav__inner"><a href="index.html" class="nav__logo">YES<span class="nav__logo-dot"></span></a><ul class="nav__links" role="list"><li><a href="how-it-works.html" class="nav__link">How It Works</a></li><li><a href="whats-on.html" class="nav__link">What's On</a></li><li><a href="calendar.html" class="nav__link">Calendar</a></li><li><a href="community.html" class="nav__link">Community</a></li><li><a href="profiles.html" class="nav__link">Profiles</a></li><li><a href="explore.html" class="nav__link">Explore</a></li><li><a href="first-time.html" class="nav__link">First Time?</a></li><li><a href="resources.html" class="nav__link">Resources</a></li></ul><div class="nav__actions"><a href="contact.html" class="btn btn--primary">Ask a Question</a><button class="nav__hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></div></nav>
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true"><a href="index.html" class="mobile-nav__link">Home</a><a href="whats-on.html" class="mobile-nav__link">What's On</a><a href="calendar.html" class="mobile-nav__link">Calendar</a><a href="community.html" class="mobile-nav__link">Community</a><a href="profiles.html" class="mobile-nav__link">Profiles</a><a href="explore.html" class="mobile-nav__link">Explore</a><a href="ways-to-join.html" class="mobile-nav__link">Ways to Join In</a><a href="first-time.html" class="mobile-nav__link">First Time?</a><a href="resources.html" class="mobile-nav__link">Resources</a></div>
+  <main>
+    <section class="page-hero"><div class="page-hero__bg" aria-hidden="true"></div><div class="container"><div class="page-hero__inner"><p class="label label--accent page-hero__eyebrow">Ask a Question</p><h1 class="display-2 page-hero__title">Ask before you decide.</h1><p class="page-hero__lead">Use this low-pressure form for event details, accessibility, bringing someone, online options, resources, partnerships, or anything that would make joining feel clearer.</p></div></div></section>
+    <section class="section"><div class="container"><div class="contact-panel container--tight">
+      <div class="detail-card mb-4">
+        <h2 class="detail-card__title">What happens next</h2>
+        <p class="detail-card__text">This form opens a prepared email draft to the YES pilot inbox at <a href="mailto:hello@yes.com">hello@yes.com</a>. Sending a question does not commit you to attend, RSVP, disclose a diagnosis, or explain more than you want to.</p>
+        <p class="detail-card__text mt-2">During pilot development, YES aims to reply within 3-5 working days. If you are asking about an event, we will answer with practical information first. If you report a concern, we may ask what happened, whether anyone is currently unsafe, and what outcome would help.</p>
+        <p class="detail-card__text mt-2">Event hosts only receive details that are needed to answer your question, support access, manage attendance, or respond to a concern. If your email app does not open, email <a href="mailto:hello@yes.com">hello@yes.com</a> directly.</p>
+      </div>
+      <div class="next-actions-grid mb-4">
+        <article class="next-action-card"><h3>Interest is soft</h3><p>"I'm interested" is treated as a question or expression of interest, not a confirmed RSVP unless an event clearly says otherwise.</p></article>
+        <article class="next-action-card"><h3>Access questions are normal</h3><p>You can ask about noise, parking, toilets, support people, photos, online options, arriving late, or leaving early.</p></article>
+        <article class="next-action-card"><h3>Reports are handled carefully</h3><p>YES is not an emergency service, but concerns should have a clear route and be handled with privacy and practical next steps.</p></article>
+      </div>
+      <form class="contact-form" data-email-form data-contact-email="hello@yes.com">
+        <div class="form-row"><label for="name">Name, if you want to share it</label><input class="form-input" id="name" name="name" autocomplete="name"></div>
+        <div class="form-row"><label for="email">Your email address</label><input class="form-input" id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="form-row"><label for="subject">What is this about?</label><select class="form-input" id="subject" name="subject" data-subject-input><option>Ask about an event</option><option>I'm interested in an event</option><option>Ask about accessibility</option><option>Ask about bringing someone</option><option>Ask about online options</option><option>Report a concern</option><option>Ask about partnering</option><option>General question</option></select></div>
+        <div class="form-row"><label for="message">Question</label><textarea class="form-input" id="message" name="message" rows="6" placeholder="You can be brief. Dot points are fine." required></textarea></div>
+        <button class="btn btn--primary" type="submit">Open email draft</button>
+        <p class="text-muted" data-form-note>No pressure to explain more than you want to.</p>
+      </form>
+    </div></div></section>
+  </main>
+  <script src="site.js"></script>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container"><div class="footer-bottom">
+      <p>&copy; 2026 YES. Connection without pressure.</p>
+      <p><a href="guidelines.html">Community Guidelines</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact</a></p>
+    </div></div>
+  </footer>
+  </body>
+</html>

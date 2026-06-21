@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who YES Is For — YES.com</title>
+  <meta name="description" content="YES is built for people who communicate differently — ADHD, autism, social anxiety, executive dysfunction, and anyone who's ever felt like the internet wasn't built for them." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20260621-status-panel" />
+  <style>
+    /* ── Persona page specific ── */
+    .persona-nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem var(--container-pad);
+      background: var(--color-bg-raised);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .persona-nav a {
+      padding: 0.5rem 1.25rem;
+      border-radius: 99px;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .persona-nav a:hover {
+      border-color: var(--color-lavender);
+      color: var(--color-lavender);
+      background: rgba(165,180,252,0.08);
+    }
+
+    /* Persona deep section */
+    .persona-section {
+      padding: 5rem var(--container-pad);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .persona-section:nth-child(even) {
+      background: var(--color-bg-raised);
+    }
+    .persona-section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .persona-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 1.5rem;
+    }
+    .persona-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .persona-dot--lavender { background: var(--color-lavender); }
+    .persona-dot--sage     { background: var(--color-sage); }
+    .persona-dot--sky      { background: var(--color-sky); }
+    .persona-dot--warm     { background: #FBD38D; }
+    .persona-dot--rose     { background: #C08FA0; }
+    .persona-dot--muted    { background: var(--color-text-muted); }
+    .persona-eyebrow-text {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+    .persona-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--color-text-primary);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .persona-title em {
+      font-style: italic;
+      color: var(--color-lavender);
+    }
+    .persona-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 640px;
+      line-height: 1.65;
+    }
+    .persona-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .persona-understand {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .persona-understand h3 {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .persona-understand p {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+    }
+    .persona-features-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .persona-features-card h3 {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .persona-feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .persona-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--color-text-secondary);
+      line-height: 1.55;
+    }
+    .persona-feature-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lavender);
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+    .persona-feature-list--sage li::before { background: var(--color-sage); }
+    .persona-feature-list--sky  li::before { background: var(--color-sky); }
+    .persona-feature-list--warm li::before { background: #FBD38D; }
+    .persona-feature-list--rose li::before { background: #C08FA0; }
+
+    /* Quote block */
+    .persona-quote {
+      margin-top: 2.5rem;
+      padding: 2rem;
+      background: rgba(165,180,252,0.06);
+      border-left: 2px solid var(--color-lavender);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .persona-quote--sage  { background: rgba(110,231,223,0.06); border-color: var(--color-sage); }
+    .persona-quote--sky   { background: rgba(251,211,141,0.06); border-color: var(--color-sky); }
+    .persona-quote--warm  { background: rgba(251,211,141,0.06); border-color: #FBD38D; }
+    .persona-quote--rose  { background: rgba(192,143,160,0.06); border-color: #C08FA0; }
+    .persona-quote p {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--color-text-primary);
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+    .persona-quote cite {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      font-style: normal;
+    }
+
+    /* Shared humanity section */
+    .shared-section {
+      padding: 6rem var(--container-pad);
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 60%, rgba(165,180,252,0.12) 0%, transparent 70%);
+    }
+    .shared-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-weight: 300;
+      color: var(--color-text-primary);
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.25;
+    }
+    .shared-section h2 em {
+      font-style: italic;
+      color: var(--color-lavender);
+    }
+    .shared-section p {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      color: var(--color-text-muted);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .persona-grid { grid-template-columns: 1fr; }
+      .persona-section { padding: 3.5rem var(--container-pad); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container"><div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="YES home">YES<span class="nav__logo-dot"></span></a>
+      <ul class="nav__links" role="list">
+        <li><a href="how-it-works.html" class="nav__link">How It Works</a></li>
+        <li><a href="whats-on.html" class="nav__link">What's On</a></li>
+        <li><a href="calendar.html" class="nav__link">Calendar</a></li>
+        <li><a href="community.html" class="nav__link">Community</a></li><li><a href="profiles.html" class="nav__link">Profiles</a></li><li><a href="explore.html" class="nav__link">Explore</a></li>
+        <li><a href="first-time.html" class="nav__link">First Time?</a></li>
+        <li><a href="resources.html" class="nav__link">Resources</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="contact.html" class="btn btn--primary">Ask a Question</a>
+        <button class="nav__hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div></div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="index.html" class="mobile-nav__link">Home</a>
+    <a href="how-it-works.html" class="mobile-nav__link">How It Works</a>
+    <a href="whats-on.html" class="mobile-nav__link">What's On</a>
+    <a href="calendar.html" class="mobile-nav__link">Calendar</a>
+    <a href="community.html" class="mobile-nav__link">Community</a><a href="profiles.html" class="mobile-nav__link">Profiles</a><a href="explore.html" class="mobile-nav__link">Explore</a>
+    <a href="ways-to-join.html" class="mobile-nav__link">Ways to Join In</a>
+    <a href="first-time.html" class="mobile-nav__link">First Time?</a>
+    <a href="resources.html" class="mobile-nav__link">Resources</a>
+    <a href="contact.html" class="mobile-nav__link text-lavender">Ask a Question &rarr;</a>
+  </div>
+  <main>
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="section-eyebrow">Who YES Is For</p>
+      <h1 class="display-2">You belong here, <em>exactly as you are.</em></h1>
+      <p class="page-hero-lead">YES wasn't built for the way most platforms expect you to communicate. It was built for the way you actually do — in waves, in cycles, in your own time, on your own terms.</p>
+      <div class="next-step-box" style="margin-top:2rem;text-align:left;">
+        <h4>Short version</h4>
+        <p>YES is designed with neurodivergent access in mind, but you do not need a diagnosis to belong here. If clearer expectations, flexible timing, quieter options, or lower-pressure communication would help you participate, YES is for you too.</p>
+      </div>
+      <div class="next-actions-grid" style="margin-top:2rem;text-align:left;">
+        <article class="next-action-card"><h3>Want the simple answer?</h3><p>Use the First Time checklist to decide whether YES feels useful without reading every persona section.</p><p><a href="first-time.html#is-yes-for-me">Use the checklist</a></p></article>
+        <article class="next-action-card"><h3>Want practical next steps?</h3><p>Browse events, ask a question, or read support-person guidance.</p><p><a href="calendar.html">Browse events</a></p></article>
+        <article class="next-action-card"><h3>Want deeper context?</h3><p>Use the jump links below to read the sections that sound like you.</p><p><a href="#adhd">Start with ADHD</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Persona Quick Nav -->
+  <nav class="persona-nav" aria-label="Jump to persona">
+    <a href="#adhd">ADHD</a>
+    <a href="#autism">Autism</a>
+    <a href="#social-anxiety">Social Anxiety</a>
+    <a href="#executive-dysfunction">Executive Dysfunction</a>
+    <a href="#burnout">Burnout & Overwhelm</a>
+    <a href="#everyone">Everyone Else</a>
+  </nav>
+
+  <section class="section section--small">
+    <div class="container">
+      <div class="section-header section-header--left">
+        <p class="label label--sage section-header__eyebrow">Is YES For Me?</p>
+        <h2 class="display-3 section-header__title">Match the need to the next step.</h2>
+        <p class="section-header__lead">You do not have to identify with every section below. Use this as a quick decision panel, then leave when you have enough.</p>
+      </div>
+      <div class="state-example-grid mt-4">
+        <article class="state-example-card"><h3>I need quieter entry.</h3><p>Start with calendar filters and event details before messaging anyone.</p><p><a href="calendar.html">Open the calendar</a></p></article>
+        <article class="state-example-card"><h3>I need people to understand my pace.</h3><p>Look at example profiles and response states before making your own.</p><p><a href="profiles.html">View profile example</a></p></article>
+        <article class="state-example-card"><h3>I am supporting someone else.</h3><p>Read what a support person can do before, during, and after an event.</p><p><a href="resources.html#support-person">Support-person guide</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADHD -->
+  <section class="persona-section" id="adhd">
+    <div class="persona-section-inner">
+      <div class="persona-eyebrow reveal">
+        <span class="persona-dot persona-dot--lavender"></span>
+        <span class="persona-eyebrow-text">ADHD</span>
+      </div>
+      <h2 class="persona-title reveal reveal-delay-1">Your brain moves <em>faster</em> than most apps were designed for.</h2>
+      <p class="persona-subtitle reveal reveal-delay-2">You hyperfocus on a conversation for three days, then go silent for two weeks. You mean to reply. You genuinely do. But the window closes, the moment passes, and then replying feels impossible. YES was built for exactly this.</p>
+
+      <div class="persona-grid">
+        <div class="persona-understand reveal reveal-delay-1">
+          <h3>What YES understands about you</h3>
+          <p>ADHD isn't inconsistency — it's variable bandwidth. Your interest, energy, and attention shift in ways that don't fit neatly into a notification-driven world. When you disappear, it's not rejection. When you return, it should still feel safe. YES keeps the door open, without pressure.</p>
+        </div>
+        <div class="persona-features-card reveal reveal-delay-2">
+          <h3>Features built for how you work</h3>
+          <ul class="persona-feature-list">
+            <li>Remind Me Later — resurface conversations exactly when you're ready, not when an algorithm decides</li>
+            <li>No read receipts or response pressure — your silence isn't a statement</li>
+            <li>Energy Indicators — let people know where you're at without a long explanation</li>
+            <li>Conversation Starters — when initiating feels impossible, there's always a soft on-ramp</li>
+            <li>Async by default — every interaction is designed for your rhythm, not real-time</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="persona-quote reveal reveal-delay-3">
+        <p>"I've lost friendships not because I didn't care, but because I went quiet during a hard week and the conversation just… closed. I needed somewhere that kept the door open."</p>
+        <cite>— Designed for people who've felt this way</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Autism -->
+  <section class="persona-section" id="autism">
+    <div class="persona-section-inner">
+      <div class="persona-eyebrow reveal">
+        <span class="persona-dot persona-dot--sage"></span>
+        <span class="persona-eyebrow-text">Autism</span>
+      </div>
+      <h2 class="persona-title reveal reveal-delay-1">Clear, predictable, <em>manageable</em> — the way communication should be.</h2>
+      <p class="persona-subtitle reveal reveal-delay-2">Social ambiguity is exhausting. When you don't know what a message means, what's expected in return, or whether silence will cause offence — connection becomes work. YES removes the guesswork, so you can focus on the people who matter.</p>
+
+      <div class="persona-grid">
+        <div class="persona-understand reveal reveal-delay-1">
+          <h3>What YES understands about you</h3>
+          <p>Autistic communication is often direct, thoughtful, and deeply considered. The problem isn't how you communicate — it's that most platforms weren't designed with you in mind. YES offers structure, clarity, and explicit options so nothing is implied, assumed, or left dangerously ambiguous.</p>
+        </div>
+        <div class="persona-features-card reveal reveal-delay-2">
+          <h3>Features built for how you work</h3>
+          <ul class="persona-feature-list persona-feature-list--sage">
+            <li>Explicit social options — "Maybe Another Time" and "Remind Me Later" mean exactly what they say</li>
+            <li>No dark patterns, no ambiguous social cues baked into the interface</li>
+            <li>Structured conversation starters — a clear, low-stakes way to begin</li>
+            <li>AI Communication Support — optional assistance drafting messages without masking your voice</li>
+            <li>Visibility controls — you choose exactly who sees what, always</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="persona-quote persona-quote--sage reveal reveal-delay-3">
+        <p>"I don't need people to accommodate me. I need a platform that isn't built like I don't exist. Yes/no on every interaction is exhausting when your answer is almost always 'it depends on my energy today.'"</p>
+        <cite>— Designed for people who've felt this way</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Anxiety -->
+  <section class="persona-section" id="social-anxiety">
+    <div class="persona-section-inner">
+      <div class="persona-eyebrow reveal">
+        <span class="persona-dot persona-dot--sky"></span>
+        <span class="persona-eyebrow-text">Social Anxiety</span>
+      </div>
+      <h2 class="persona-title reveal reveal-delay-1">Connection without the <em>fear of getting it wrong.</em></h2>
+      <p class="persona-subtitle reveal reveal-delay-2">You replay messages before sending them. You worry about tone, timing, interpretation. You sometimes say nothing because saying something feels too risky. YES was designed to take the stakes down so connection actually becomes possible.</p>
+
+      <div class="persona-grid">
+        <div class="persona-understand reveal reveal-delay-1">
+          <h3>What YES understands about you</h3>
+          <p>Social anxiety often isn't about not wanting connection — it's about the cost of it feeling too high. When every message is a risk assessment, connection becomes exhausting rather than nourishing. YES lowers the floor. Declining isn't rejection. Silence isn't abandonment. Every interaction is gentle by design.</p>
+        </div>
+        <div class="persona-features-card reveal reveal-delay-2">
+          <h3>Features built for how you work</h3>
+          <ul class="persona-feature-list persona-feature-list--sky">
+            <li>No public follower counts or social performance metrics</li>
+            <li>Soft decline options that don't feel like rejection — for you or the other person</li>
+            <li>AI drafting support — express what you mean without second-guessing the wording</li>
+            <li>Energy Indicators — communicate how you're feeling without having to explain yourself</li>
+            <li>Structured starters — remove the blank-page paralysis of initiating contact</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="persona-quote persona-quote--sky reveal reveal-delay-3">
+        <p>"I drafted that message seventeen times. Then I deleted it because I thought it sounded weird. I needed somewhere that made the cost of reaching out feel smaller."</p>
+        <cite>— Designed for people who've felt this way</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Dysfunction -->
+  <section class="persona-section" id="executive-dysfunction">
+    <div class="persona-section-inner">
+      <div class="persona-eyebrow reveal">
+        <span class="persona-dot persona-dot--warm"></span>
+        <span class="persona-eyebrow-text">Executive Dysfunction</span>
+      </div>
+      <h2 class="persona-title reveal reveal-delay-1">When starting is the <em>hardest part,</em> YES meets you there.</h2>
+      <p class="persona-subtitle reveal reveal-delay-2">Executive dysfunction doesn't mean you don't care. It means the gap between wanting to do something and doing it can feel impossibly wide. YES reduces friction at every point — because sometimes even replying to a friend requires more activation energy than you have.</p>
+
+      <div class="persona-grid">
+        <div class="persona-understand reveal reveal-delay-1">
+          <h3>What YES understands about you</h3>
+          <p>Executive dysfunction affects initiation, task-switching, working memory, and emotional regulation — all of which are deeply involved in social communication. When you can't start, it's not a character flaw. YES strips every unnecessary decision point out of connecting, so the cognitive load stays low even when your capacity is lower.</p>
+        </div>
+        <div class="persona-features-card reveal reveal-delay-2">
+          <h3>Features built for how you work</h3>
+          <ul class="persona-feature-list persona-feature-list--warm">
+            <li>One-tap responses — express yourself without composing a message from scratch</li>
+            <li>Resurface queues — connections you intended to continue, brought back when you're ready</li>
+            <li>Conversation Starters as scaffolding — the opening is already done, you just build on it</li>
+            <li>No time pressure — nothing expires, nothing gets marked "seen" without your control</li>
+            <li>Energy setting — set your status once, and YES adjusts your visibility accordingly</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="persona-quote persona-quote--warm reveal reveal-delay-3">
+        <p>"I opened the app to reply to my friend six times. Every time, something stopped me. Not laziness — something. YES gives me a way to at least show up, even when I can't find the words."</p>
+        <cite>— Designed for people who've felt this way</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Burnout & Overwhelm -->
+  <section class="persona-section" id="burnout">
+    <div class="persona-section-inner">
+      <div class="persona-eyebrow reveal">
+        <span class="persona-dot persona-dot--rose"></span>
+        <span class="persona-eyebrow-text">Burnout &amp; Overwhelm</span>
+      </div>
+      <h2 class="persona-title reveal reveal-delay-1">Rest without <em>disappearing.</em></h2>
+      <p class="persona-subtitle reveal reveal-delay-2">When you're burned out, the world doesn't stop expecting things from you. Social media keeps accumulating. Messages keep arriving. The pile keeps growing. YES lets you go quiet without losing the thread — your connections stay, your conversations wait, your place is held.</p>
+
+      <div class="persona-grid">
+        <div class="persona-understand reveal reveal-delay-1">
+          <h3>What YES understands about you</h3>
+          <p>Burnout is often about the mismatch between what you can give and what's being asked. Neurotypical social norms demand constant availability, instant responses, and consistent presence. YES was designed for the fluctuating human — someone who can be deeply present sometimes, and needs quiet the rest of the time, without that costing them their relationships.</p>
+        </div>
+        <div class="persona-features-card reveal reveal-delay-2">
+          <h3>Features built for how you work</h3>
+          <ul class="persona-feature-list persona-feature-list--rose">
+            <li>Low-energy mode — signal to your circle that you're resting, not gone</li>
+            <li>No unread counts or notification pressure — the inbox doesn't pile up with guilt</li>
+            <li>Asynchronous by default — nothing requires your presence in real time</li>
+            <li>Remind Me Later — let conversations sleep until you're ready to return to them</li>
+            <li>Social pacing controls — protect your bandwidth without cutting people off</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="persona-quote persona-quote--rose reveal reveal-delay-3">
+        <p>"Burnout took me offline for eight months. When I came back, every platform had moved on. I needed somewhere that would still be there — and that understood why I'd gone quiet."</p>
+        <cite>— Designed for people who've felt this way</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Everyone Else -->
+  <section class="persona-section" id="everyone">
+    <div class="persona-section-inner">
+      <div class="persona-eyebrow reveal">
+        <span class="persona-dot persona-dot--muted"></span>
+        <span class="persona-eyebrow-text">Everyone Else</span>
+      </div>
+      <h2 class="persona-title reveal reveal-delay-1">You don't need a diagnosis to <em>feel the pressure.</em></h2>
+      <p class="persona-subtitle reveal reveal-delay-2">Maybe you've never had a label. Maybe you've just noticed that social media makes you feel worse, not better. That constant availability has become quietly exhausting. That you're performing connection rather than experiencing it. YES is for you too.</p>
+
+      <div class="persona-grid">
+        <div class="persona-understand reveal reveal-delay-1">
+          <h3>What YES understands about you</h3>
+          <p>The features that make YES essential for neurodivergent users make it better for everyone. Reduced pressure is simply better design. Asynchronous communication is simply more human. A platform that respects your energy isn't a niche feature — it's what connection should have felt like all along.</p>
+        </div>
+        <div class="persona-features-card reveal reveal-delay-2">
+          <h3>Why YES works for you too</h3>
+          <ul class="persona-feature-list">
+            <li>No performance metrics — no follower counts, engagement scores, or social ranking</li>
+            <li>Intentional communication — every interaction is something you chose, not something you reacted to</li>
+            <li>Connection that respects your capacity, whatever that looks like today</li>
+            <li>A calmer, quieter alternative to the noise of mainstream social platforms</li>
+            <li>A place to be genuinely present, rather than performatively online</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared humanity CTA -->
+  <section class="shared-section">
+    <div class="reveal">
+      <p class="section-eyebrow">One thing in common</p>
+      <h2>Everyone here wants the same thing: <em>real connection</em> without the cost.</h2>
+      <p>YES isn't about your diagnosis. It's about recognising that the way most platforms are built doesn't work for a lot of people — and building something better for all of us.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="early-access.html" class="btn btn--primary btn--lg">Join the Waitlist</a>
+        <a href="how-it-works.html" class="btn btn--ghost btn--lg">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container"><div class="footer-bottom">
+      <p>&copy; 2026 YES. Connection without pressure.</p>
+      <p><a href="guidelines.html">Community Guidelines</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact</a></p>
+    </div></div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

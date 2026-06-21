@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Mission — YES.com</title>
+  <meta name="description" content="YES exists because connection shouldn't require masking, performing, or burning out. We're building the internet we needed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20260621-status-panel" />
+  <style>
+    /* ── Mission page specific ── */
+    .origin-section {
+      padding: 6rem var(--container-pad);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .origin-section p {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      color: var(--color-text-secondary);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .origin-section p:first-of-type {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 300;
+      color: var(--color-text-primary);
+      line-height: 1.65;
+    }
+    .origin-section strong {
+      color: var(--color-text-primary);
+      font-weight: 500;
+    }
+
+    /* Values */
+    .values-section {
+      padding: 6rem var(--container-pad);
+      background: var(--color-bg-raised);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+    .value-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .value-number {
+      font-family: var(--font-display);
+      font-size: var(--text-5xl);
+      font-weight: 300;
+      color: var(--color-lavender);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+    .value-card h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 300;
+      color: var(--color-text-primary);
+      margin-bottom: 0.875rem;
+      line-height: 1.25;
+    }
+    .value-card h3 em {
+      font-style: italic;
+      color: var(--color-lavender);
+    }
+    .value-card p {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    /* How we work */
+    .how-we-work {
+      padding: 6rem var(--container-pad);
+    }
+    .hww-list {
+      max-width: 760px;
+      margin: 3rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .hww-item {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .hww-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(165,180,252,0.12);
+      border: 1px solid rgba(165,180,252,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hww-icon svg { width: 22px; height: 22px; }
+    .hww-content h3 {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .hww-content p {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Commitments */
+    .commitments-section {
+      padding: 6rem var(--container-pad);
+      background: var(--color-bg-raised);
+    }
+    .commit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+    .commit-card {
+      padding: 2rem;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    .commit-card h3 {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 0.625rem;
+    }
+    .commit-card p {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+    .commit-badge {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.625rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .commit-badge--kept   { background: rgba(110,231,223,0.15); color: var(--color-sage); }
+    .commit-badge--always { background: rgba(165,180,252,0.15); color: var(--color-lavender); }
+    .commit-badge--never  { background: rgba(122,175,192,0.12); color: var(--color-sky); }
+
+    /* Ecosystem / Vision */
+    .vision-section {
+      padding: 6rem var(--container-pad);
+    }
+    .vision-section .section-header { max-width: 640px; margin: 0 auto 3.5rem; text-align: center; }
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .ecosystem-card {
+      padding: 2rem 1.5rem;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .ecosystem-card:hover {
+      border-color: rgba(165,180,252,0.4);
+      transform: translateY(-2px);
+    }
+    .ecosystem-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(165,180,252,0.2), rgba(165,180,252,0.05));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+    .ecosystem-card h3 {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .ecosystem-card p {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+    .ecosystem-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.875rem;
+    }
+
+    @media (max-width: 1024px) {
+      .ecosystem-grid { grid-template-columns: repeat(2, 1fr); }
+      .commit-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .ecosystem-grid { grid-template-columns: 1fr 1fr; }
+      .commit-grid { grid-template-columns: 1fr; }
+      .hww-item { flex-direction: column; gap: 1rem; }
+      .origin-section { padding: 4rem var(--container-pad); }
+    }
+    @media (max-width: 480px) {
+      .ecosystem-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container"><div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="YES home">YES<span class="nav__logo-dot"></span></a>
+      <ul class="nav__links" role="list">
+        <li><a href="how-it-works.html" class="nav__link">How It Works</a></li>
+        <li><a href="whats-on.html" class="nav__link">What's On</a></li>
+        <li><a href="calendar.html" class="nav__link">Calendar</a></li>
+        <li><a href="community.html" class="nav__link">Community</a></li><li><a href="profiles.html" class="nav__link">Profiles</a></li><li><a href="explore.html" class="nav__link">Explore</a></li>
+        <li><a href="first-time.html" class="nav__link">First Time?</a></li>
+        <li><a href="resources.html" class="nav__link">Resources</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="contact.html" class="btn btn--primary">Ask a Question</a>
+        <button class="nav__hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div></div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="index.html" class="mobile-nav__link">Home</a>
+    <a href="how-it-works.html" class="mobile-nav__link">How It Works</a>
+    <a href="whats-on.html" class="mobile-nav__link">What's On</a>
+    <a href="calendar.html" class="mobile-nav__link">Calendar</a>
+    <a href="community.html" class="mobile-nav__link">Community</a><a href="profiles.html" class="mobile-nav__link">Profiles</a><a href="explore.html" class="mobile-nav__link">Explore</a>
+    <a href="ways-to-join.html" class="mobile-nav__link">Ways to Join In</a>
+    <a href="first-time.html" class="mobile-nav__link">First Time?</a>
+    <a href="resources.html" class="mobile-nav__link">Resources</a>
+    <a href="contact.html" class="mobile-nav__link text-lavender">Ask a Question &rarr;</a>
+  </div>
+  <main>
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="section-eyebrow">Our Mission</p>
+      <h1 class="display-2">We're building the internet <em>we needed.</em></h1>
+      <p class="page-hero-lead">YES exists because too many people have felt like the digital world wasn't designed for them. We think that's a design failure — and we're fixing it.</p>
+      <div class="next-step-box" style="margin-top:2rem;text-align:left;">
+        <h4>Short version</h4>
+        <p>YES is not trying to become another high-pressure social platform. It is community infrastructure for clearer access, safer participation, better event information, and connection that respects changing capacity.</p>
+      </div>
+      <div class="next-actions-grid" style="margin-top:2rem;text-align:left;">
+        <article class="next-action-card"><h3>Need the service?</h3><p>Start with events, resources, or the First Time guide instead of the full mission essay.</p><p><a href="first-time.html">Go to First Time</a></p></article>
+        <article class="next-action-card"><h3>Checking trust?</h3><p>Read privacy, terms, accessibility, and guidelines for the current pilot commitments.</p><p><a href="privacy.html">Privacy</a></p></article>
+        <article class="next-action-card"><h3>Partner or host?</h3><p>Use the partner page to see listing standards and the event submission route.</p><p><a href="partners.html">For partners</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--small">
+    <div class="container">
+      <div class="section-header section-header--left">
+        <p class="label label--accent section-header__eyebrow">Operating Commitments</p>
+        <h2 class="display-3 section-header__title">What the mission means in practice.</h2>
+        <p class="section-header__lead">These are the concrete behaviours YES should keep as it moves from preview content into a live service.</p>
+      </div>
+      <div class="state-example-grid mt-4">
+        <article class="state-example-card"><h3>Examples stay labelled.</h3><p>Mock profiles and preview events are clearly marked, so nobody mistakes a prototype for a live booking system.</p></article>
+        <article class="state-example-card"><h3>Interest is not a booking.</h3><p>If someone clicks "I'm interested", YES explains who sees it, what happens next, and whether a place is held.</p></article>
+        <article class="state-example-card"><h3>Hosts get useful context.</h3><p>Hosts receive practical access questions and attendance signals, not diagnosis, private history, or popularity scores.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Origin Story -->
+  <section class="values-section" id="values">
+    <div class="section-header text-center reveal">
+      <p class="section-eyebrow">What we believe</p>
+      <h2 class="display-3">Four things we <em>don't</em> compromise on.</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-number">01</div>
+        <h3>Connection is a <em>right,</em> not a performance.</h3>
+        <p>You shouldn't have to earn belonging by being consistently visible, endlessly responsive, or socially fluent by neurotypical standards. Connection is something every person deserves access to, in the form they can actually participate in.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-number">02</div>
+        <h3>Design shapes <em>behaviour</em> — so we design carefully.</h3>
+        <p>Every pattern we build into YES is a choice. We choose patterns that reduce anxiety rather than create it, that support pacing rather than punish slowness, and that build safety rather than exploit vulnerability. Dark patterns are not a business model we're interested in.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-number">03</div>
+        <h3>Neurodivergent people are <em>experts</em> on their own experience.</h3>
+        <p>We build with the people YES is for, not at them. Our decisions are informed by lived experience, not assumptions. The people who've been failed by existing platforms are the same people who know most clearly what better would look like.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-4">
+        <div class="value-number">04</div>
+        <h3>Privacy is a <em>condition</em> of trust, not a feature.</h3>
+        <p>YES will never sell your data. We will never use your communication patterns to build advertising profiles. We will never monetise your vulnerability. The business model has to be compatible with actually being safe to use — or it's not the right business model.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Work -->
+  <section class="how-we-work">
+    <div class="section-header text-center reveal">
+      <p class="section-eyebrow">Our approach</p>
+      <h2 class="display-3">How we make <em>decisions.</em></h2>
+      <p class="section-lead">Every feature, every interaction, every line of copy goes through the same filter.</p>
+    </div>
+    <div class="hww-list">
+      <div class="hww-item reveal reveal-delay-1">
+        <div class="hww-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-lavender)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <div class="hww-content">
+          <h3>Does this reduce pressure, or create it?</h3>
+          <p>We ask this about every interaction. If a feature creates urgency, demands a response, or introduces ambiguity — it doesn't ship as-is. Everything is filtered through the question: what does this feel like for someone with full social anxiety, or who is currently burned out?</p>
+        </div>
+      </div>
+      <div class="hww-item reveal reveal-delay-2">
+        <div class="hww-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="hww-content">
+          <h3>Would we build this the same way if our users were our family?</h3>
+          <p>We talk about our users as people we genuinely care about — because they are. The decisions we make have real consequences for people who've often already been failed by technology. That responsibility is not abstract to us.</p>
+        </div>
+      </div>
+      <div class="hww-item reveal reveal-delay-3">
+        <div class="hww-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sky)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="hww-content">
+          <h3>Are we building on lived experience or assumptions?</h3>
+          <p>Research, community input, and direct feedback from neurodivergent users shape everything we make. We're not building a product for a demographic — we're building infrastructure with a community that has specific, articulable needs and an enormous amount of knowledge about what those needs are.</p>
+        </div>
+      </div>
+      <div class="hww-item reveal reveal-delay-4">
+        <div class="hww-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FBD38D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="hww-content">
+          <h3>Is the business model compatible with being trustworthy?</h3>
+          <p>We think about this constantly. A platform that has to exploit attention or harvest data to survive is structurally misaligned with the safety of its users. We're building a sustainable model that doesn't require us to compromise the people who use us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Safety Commitments -->
+  <section class="commitments-section">
+    <div class="section-header text-center reveal">
+      <p class="section-eyebrow">Our commitments</p>
+      <h2 class="display-3">What you can <em>count on.</em></h2>
+      <p class="section-lead">Not aspirations. Commitments. Things we'll be held accountable to.</p>
+    </div>
+    <div class="commit-grid">
+      <div class="commit-card reveal reveal-delay-1">
+        <span class="commit-badge commit-badge--never">Never</span>
+        <h3>We will never sell your data.</h3>
+        <p>Your communication patterns, your social connections, your energy states — none of it is a product we sell to third parties. Ever. Full stop.</p>
+      </div>
+      <div class="commit-card reveal reveal-delay-2">
+        <span class="commit-badge commit-badge--never">Never</span>
+        <h3>We will never use dark patterns.</h3>
+        <p>No manufactured urgency. No guilt-inducing notifications. No streak mechanics. No algorithm designed to maximise anxiety and therefore engagement.</p>
+      </div>
+      <div class="commit-card reveal reveal-delay-3">
+        <span class="commit-badge commit-badge--always">Always</span>
+        <h3>Accessibility is a core requirement.</h3>
+        <p>WCAG 2.1 AA minimum. Reduced motion support. Screen reader compatibility. Dyslexia-friendly typography options. Not features — baseline requirements.</p>
+      </div>
+      <div class="commit-card reveal reveal-delay-4">
+        <span class="commit-badge commit-badge--always">Always</span>
+        <h3>Community input shapes the product.</h3>
+        <p>We have an ongoing advisory relationship with neurodivergent advocates and researchers. Significant features are tested with community members before public release.</p>
+      </div>
+      <div class="commit-card reveal reveal-delay-1">
+        <span class="commit-badge commit-badge--kept">Kept</span>
+        <h3>Clear, plain language — everywhere.</h3>
+        <p>Terms of service, privacy policy, feature descriptions. Written in plain language, reviewed for clarity, and kept short enough to actually read.</p>
+      </div>
+      <div class="commit-card reveal reveal-delay-2">
+        <span class="commit-badge commit-badge--kept">Kept</span>
+        <h3>You own your data and your exit.</h3>
+        <p>Full data export available at any time. Account deletion removes your data. You are never locked in. We earn your presence — we don't trap it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Future Vision / Ecosystem -->
+  <section class="vision-section">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Where this is going</p>
+      <h2 class="display-3">YES is <em>infrastructure,</em> not just an app.</h2>
+      <p class="section-lead">The long vision isn't a social network. It's a communication layer — one that plugs into the parts of life where neurodivergent people have historically been most excluded.</p>
+    </div>
+    <div class="ecosystem-grid">
+      <div class="ecosystem-card reveal reveal-delay-1">
+        <div class="ecosystem-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-lavender)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <h3>Universities</h3>
+        <p>Peer connection, study groups, and social participation — pressure-free, async-first.</p>
+        <span class="ecosystem-label">2025 Roadmap</span>
+      </div>
+      <div class="ecosystem-card reveal reveal-delay-2">
+        <div class="ecosystem-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+        </div>
+        <h3>Employers</h3>
+        <p>Neurodivergent-friendly onboarding, check-ins, and team communication tools.</p>
+        <span class="ecosystem-label">2026 Roadmap</span>
+      </div>
+      <div class="ecosystem-card reveal reveal-delay-3">
+        <div class="ecosystem-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sky)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        <h3>Support Providers</h3>
+        <p>Therapeutic and peer support integration — structured, safe, and low-barrier.</p>
+        <span class="ecosystem-label">2026 Roadmap</span>
+      </div>
+      <div class="ecosystem-card reveal reveal-delay-4">
+        <div class="ecosystem-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FBD38D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+            <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+        </div>
+        <h3>Peer Mentoring</h3>
+        <p>Structured mentorship built around neurodivergent communication norms — not despite them.</p>
+        <span class="ecosystem-label">Future</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission CTA -->
+  <section class="origin-section">
+    <div class="reveal">
+      <p>YES doesn't exist yet. That's why we're building it.
+
+</p>
+      <p class="reveal">
+      The internet promised us connection. What it delivered, for a lot of us, was a new kind of pressure — to be always on, always responsive, always performing some version of ourselves that fit neatly into a comment box or a reaction button.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <p>For neurodivergent people — people with ADHD, autism, social anxiety, executive dysfunction, and a dozen other ways of being human — the gap between what the internet promised and what it actually provided was especially cruel. You could see the connection. You just couldn't quite get to it in the way everyone else seemed to be able to.</p>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <p>YES was born from a simple observation: <strong>the features that would make the internet kinder for neurodivergent people would make it kinder for everyone.</strong> Reduced pressure is just better design. Asynchronous communication is just more human. A platform that respects your energy isn't a niche accommodation — it's what this should have looked like from the beginning.</p>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <p>So we started building. Not another social network. Not another messaging app. Something more like communication infrastructure — the underlying layer that lets you show up as you actually are, at the pace you actually move, with the energy you actually have. And let real connection happen anyway.</p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="cta-block cta-block--gradient">
+    <div class="cta-block-inner reveal">
+      <p class="section-eyebrow">Join us</p>
+      <h2 class="display-3">This is a long project, <em>done right.</em></h2>
+      <p class="cta-lead">We're not chasing growth metrics. We're building something that actually works for people who've been failed by what exists. That takes time, care, and community. If that sounds like the kind of thing you want to be part of —</p>
+      <div class="cta-actions">
+        <a href="early-access.html" class="btn btn--primary btn--lg">Get Early Access</a>
+        <a href="for-who.html" class="btn btn--ghost btn--lg">See Who YES Is For</a>
+      </div>
+      <p class="cta-note">Early access is free. No payment details required. Just your email.</p>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container"><div class="footer-bottom">
+      <p>&copy; 2026 YES. Connection without pressure.</p>
+      <p><a href="guidelines.html">Community Guidelines</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact</a></p>
+    </div></div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

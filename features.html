@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features — YES</title>
+  <meta name="description" content="Every feature in YES is designed around how neurodivergent people actually communicate. Social pacing, AI support, energy indicators, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20260621-status-panel">
+<style>
+/* ── features.html mobile ── */
+.feature-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: var(--s6);
+}
+.feature-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--t-fast);
+}
+.feature-nav-item:hover {
+  border-color: var(--lavender-border);
+  color: var(--lavender);
+  background: var(--lavender-dim);
+}
+@media (max-width: 768px) {
+  .feature-nav-grid { grid-template-columns: repeat(2, 1fr); }
+  /* Inline pacing grids */
+  div[style*="grid-template-columns:repeat(7"] {
+    grid-template-columns: repeat(7, 1fr) !important;
+    font-size: 10px !important;
+  }
+  div[style*="grid-template-columns:repeat(3,1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+  div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (max-width: 480px) {
+  .feature-nav-grid { grid-template-columns: 1fr 1fr; }
+  div[style*="grid-template-columns:repeat(7"] {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Feature nav grid — responsive */
+.feature-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s2);
+  margin-bottom: var(--s7);
+}
+
+/* Conversation starters grid — responsive */
+.features-starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s3);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .feature-nav-grid      { grid-template-columns: repeat(2, 1fr); }
+  .features-starter-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .feature-nav-grid      { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">YES<span class="nav__logo-dot"></span></a>
+        <ul class="nav__links">
+          <li><a href="how-it-works.html" class="nav__link">How It Works</a></li>
+          <li><a href="whats-on.html" class="nav__link">What's On</a></li>
+          <li><a href="calendar.html" class="nav__link">Calendar</a></li><li><a href="community.html" class="nav__link">Community</a></li><li><a href="profiles.html" class="nav__link">Profiles</a></li><li><a href="explore.html" class="nav__link">Explore</a></li><li><a href="first-time.html" class="nav__link">First Time?</a></li>
+          <li><a href="resources.html" class="nav__link">Resources</a></li>
+        </ul>
+        <div class="nav__actions">
+          <a href="contact.html" class="btn btn--primary">Ask a Question</a>
+          <button class="nav__hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="index.html" class="mobile-nav__link">Home</a>
+    <a href="how-it-works.html" class="mobile-nav__link">How It Works</a>
+    <a href="whats-on.html" class="mobile-nav__link">What's On</a>
+    <a href="calendar.html" class="mobile-nav__link">Calendar</a><a href="community.html" class="mobile-nav__link">Community</a><a href="profiles.html" class="mobile-nav__link">Profiles</a><a href="explore.html" class="mobile-nav__link">Explore</a><a href="ways-to-join.html" class="mobile-nav__link">Ways to Join In</a>
+    <a href="first-time.html" class="mobile-nav__link">First Time?</a>
+    <a href="resources.html" class="mobile-nav__link">Resources</a>
+    <a href="contact.html" class="mobile-nav__link text-lavender">Ask a Question →</a>
+  </div>
+  <main>
+
+    <section class="page-hero">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-hero__inner">
+          <p class="label label--sage page-hero__eyebrow">Features</p>
+          <h1 class="display-2 page-hero__title">Every feature built<br><em>around how you actually work.</em></h1>
+          <p class="page-hero__lead">
+            No dark patterns. No engagement traps. Every feature in YES exists because it solves a real problem for real people — and nothing exists purely to increase your time on platform.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES OVERVIEW GRID -->
+    <section class="section">
+      <div class="container">
+        <div class="next-step-box mb-4">
+          <h4>Short version</h4>
+          <p>YES is built around five practical ideas: clear event information, softer response options, energy-aware participation, optional communication support, and safety/privacy by default. You can skim the cards below and only open the sections that matter to you.</p>
+        </div>
+        <div class="next-actions-grid mb-4">
+          <article class="next-action-card"><h3>New here?</h3><p>Start with the practical First Time guide before reading every feature detail.</p><p><a href="first-time.html">Go to First Time</a></p></article>
+          <article class="next-action-card"><h3>Want events?</h3><p>Use the calendar for the clearest current example of how YES reduces uncertainty.</p><p><a href="calendar.html">Open calendar</a></p></article>
+          <article class="next-action-card"><h3>Want the deep thinking?</h3><p>Use the section links below and skip anything that is not useful today.</p><p><a href="#maybe-another-time">Jump to Maybe Another Time</a></p></article>
+        </div>
+        <div class="feature-nav-grid" class="reveal">
+          <a href="#social-pacing" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);" class="feature-nav-item">
+            <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <span style="font-size:var(--text-sm);color:var(--text);">Social Pacing</span>
+          </a>
+          <a href="#maybe-another-time" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);">
+            <span style="font-size:1.25rem;">↩</span>
+            <span style="font-size:var(--text-sm);color:var(--text);">Maybe Another Time</span>
+          </a>
+          <a href="#remind-later" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);">
+            <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <span style="font-size:var(--text-sm);color:var(--text);">Remind Me Later</span>
+          </a>
+          <a href="#ai" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);">
+            <span style="display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <span style="font-size:var(--text-sm);color:var(--text);">AI Communication</span>
+          </a>
+          <a href="#energy" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);">
+            <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/></svg></span>
+            <span style="font-size:var(--text-sm);color:var(--text);">Energy Indicators</span>
+          </a>
+          <a href="#executive" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);">
+            <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+            <span style="font-size:var(--text-sm);color:var(--text);">Exec Function Tools</span>
+          </a>
+          <a href="#starters" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);">
+            <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <span style="font-size:var(--text-sm);color:var(--text);">Conversation Starters</span>
+          </a>
+          <a href="#safety" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);">
+            <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span style="font-size:var(--text-sm);color:var(--text);">Safe Space Design</span>
+          </a>
+          <a href="#accessibility" style="padding:var(--s3);border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;gap:var(--s2);text-decoration:none;transition:all var(--t-base);">
+            <span style="display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="1"/><path d="M11 18a1 1 0 0 0 2 0v-5h1a1 1 0 0 0 0-2h-4a1 1 0 0 0 0 2h1v5z"/><circle cx="12" cy="4" r="2"/><path d="M4 19a8 8 0 1 1 16 0"/></svg></span>
+            <span style="font-size:var(--text-sm);color:var(--text);">Accessibility First</span>
+          </a>
+        </div>
+        <div class="state-example-grid mt-4" aria-label="Concrete YES product states">
+          <article class="state-example-card">
+            <p class="label label--sage">Event state</p>
+            <h3>Before I decide</h3>
+            <p>The listing shows cost, noise, group size, photos, support people, exits, and whether interest reserves a place.</p>
+            <div class="state-pill-row"><span>Noise: low</span><span>Photos: ask first</span><span>RSVP: not required</span></div>
+          </article>
+          <article class="state-example-card">
+            <p class="label label--accent">Response state</p>
+            <h3>Maybe, save, or ask</h3>
+            <p>People can keep a plan alive without committing. Hosts see practical signals, not personal pressure.</p>
+            <div class="state-pill-row"><span>Saved</span><span>Reminder set</span><span>Access question sent</span></div>
+          </article>
+          <article class="state-example-card">
+            <p class="label label--sage">Profile state</p>
+            <h3>Visible by choice</h3>
+            <p>Profiles can show activity preferences and access context without diagnosis, follower counts, or public popularity signals.</p>
+            <div class="state-pill-row"><span>Quiet starts</span><span>DMs limited</span><span>Support welcome</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 1: SOCIAL PACING -->
+    <section class="section section--raised" id="social-pacing">
+      <div class="container">
+        <div class="split-section reveal">
+          <div class="split-content">
+            <p class="label label--accent split-content__eyebrow">Social Pacing System</p>
+            <h2 class="split-content__title">Connection that breathes with you.</h2>
+            <p class="split-content__text">
+              Social pacing is the architecture that holds every other YES feature together. Instead of assuming constant availability, YES assumes fluctuating capacity — and builds every interaction around that assumption.
+            </p>
+            <p class="split-content__text">
+              When your energy is high, the platform gently surfaces more connection opportunities. When it's low, it creates natural space. Your connections are informed by soft signals, not hard rules. Nothing changes dramatically. Everything adjusts quietly.
+            </p>
+            <ul class="feature-card__list">
+              <li class="feature-card__list-item">Adaptive feed pacing based on your current energy setting</li>
+              <li class="feature-card__list-item">Invitations timed around natural energy patterns, not schedules</li>
+              <li class="feature-card__list-item">Soft signals communicated to your network without requiring explanation</li>
+              <li class="feature-card__list-item">No push notifications unless you've explicitly enabled them</li>
+            </ul>
+          </div>
+          <div class="split-visual split-visual--lavender">
+            <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:11px;color:var(--lavender);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">Your week at a glance</div>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;min-width:280px;overflow-x:auto;">
+                <div style="padding:8px 4px;border-radius:var(--r-sm);background:var(--sage-dim);border:1px solid var(--sage-border);font-size:10px;color:var(--sage);">Mon<br>●●●●</div>
+                <div style="padding:8px 4px;border-radius:var(--r-sm);background:var(--lavender-dim);border:1px solid var(--lavender-border);font-size:10px;color:var(--lavender);">Tue<br>●●●</div>
+                <div style="padding:8px 4px;border-radius:var(--r-sm);background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:10px;color:var(--text-muted);">Wed<br>●</div>
+                <div style="padding:8px 4px;border-radius:var(--r-sm);background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:10px;color:var(--text-muted);">Thu<br>●</div>
+                <div style="padding:8px 4px;border-radius:var(--r-sm);background:var(--lavender-dim);border:1px solid var(--lavender-border);font-size:10px;color:var(--lavender);">Fri<br>●●●</div>
+                <div style="padding:8px 4px;border-radius:var(--r-sm);background:var(--sage-dim);border:1px solid var(--sage-border);font-size:10px;color:var(--sage);">Sat<br>●●●●</div>
+                <div style="padding:8px 4px;border-radius:var(--r-sm);background:rgba(251,211,141,0.1);border:1px solid rgba(251,211,141,0.25);font-size:10px;color:var(--sky);">Sun<br>●●</div>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:4px;">Your energy this week. YES adapts quietly.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 2: MAYBE ANOTHER TIME -->
+    <section class="section" id="maybe-another-time">
+      <div class="container">
+        <div class="split-section split-section--reverse reveal">
+          <div class="split-content">
+            <p class="label label--accent split-content__eyebrow">The Third Option</p>
+            <h2 class="split-content__title">"Maybe Another Time" — a response that keeps connection alive.</h2>
+            <p class="split-content__text">
+              The ghost. The polite decline. The uncertain acceptance. All of these are responses to a fundamental problem: social platforms don't give people a real middle ground. YES does.
+            </p>
+            <p class="split-content__text">
+              "Maybe Another Time" is not a polite no. It's a genuine, transparent "not right now, but I value this connection." The other person sees warmth, not rejection. The invitation stays open in both your feeds. Nobody has to explain anything.
+            </p>
+            <div style="padding:var(--s3);background:var(--lavender-dim);border:1px solid var(--lavender-border);border-radius:var(--r-md);margin-top:var(--s3);">
+              <p style="font-size:var(--text-sm);color:var(--lavender-light);font-style:italic;line-height:1.6;">"This is the interaction we've been missing — a platform that holds space without pressure."</p>
+              <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:8px;">— On why this interaction pattern matters</p>
+            </div>
+          </div>
+          <div class="split-visual split-visual--lavender">
+            <div style="width:100%;">
+              <div style="background:var(--bg-card);border-radius:var(--r-md);padding:var(--s3);border:1px solid var(--border);margin-bottom:10px;">
+                <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;font-weight:500;">Incoming from Priya:</p>
+                <p style="font-size:13px;color:var(--text);line-height:1.5;margin-bottom:12px;">"Board game night Friday? Nothing intense, just some of us."</p>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div style="background:var(--sage-dim);border:1px solid var(--sage-border);border-radius:var(--r-sm);padding:9px 12px;font-size:12px;color:var(--sage);font-weight:500;">✓  I'm in!</div>
+                  <div style="background:var(--lavender-dim);border:2px solid var(--lavender);border-radius:var(--r-sm);padding:9px 12px;font-size:12px;color:var(--lavender-light);font-weight:600;">↩  Maybe Another Time</div>
+                  <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--r-sm);padding:9px 12px;font-size:12px;color:var(--text-secondary);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>  Remind Me Later</div>
+                </div>
+              </div>
+              <div style="background:rgba(165,180,252,0.06);border-radius:var(--r-sm);padding:10px 14px;border:1px solid var(--lavender-border);">
+                <p style="font-size:11px;color:var(--lavender);">✓ Priya sees: "Alex sent a warm pause — still interested."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 3: REMIND ME LATER -->
+    <section class="section section--raised" id="remind-later">
+      <div class="container">
+        <div class="split-section reveal">
+          <div class="split-content">
+            <p class="label label--sage split-content__eyebrow">Resurface System</p>
+            <h2 class="split-content__title">"Remind Me Later" — invitations that wait for you, not the other way around.</h2>
+            <p class="split-content__text">
+              Executive dysfunction doesn't mean you don't care. It means your brain doesn't always process and act on things in the same timeframe as neurotypical expectations. "Remind Me Later" is the system-level answer to this.
+            </p>
+            <p class="split-content__text">
+              When you flag an invitation for later, YES holds onto it — not in a forgotten inbox, but in an active resurface queue. At a moment when your energy signals suggest you're more available, YES brings it back — gently, without guilt, without urgency.
+            </p>
+            <ul class="feature-card__list">
+              <li class="feature-card__list-item">Resurface timing informed by your energy patterns</li>
+              <li class="feature-card__list-item">Invitations can be resurfaced multiple times — zero social consequence</li>
+              <li class="feature-card__list-item">The sender never knows how many times you deferred</li>
+              <li class="feature-card__list-item">Optional "I've decided to let this one go" — a gentle, guilt-free close</li>
+            </ul>
+          </div>
+          <div class="split-visual split-visual--sage">
+            <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+              <div style="text-align:center;font-size:11px;color:var(--text-muted);padding:6px;">Resurface queue — 2 waiting</div>
+              <div style="background:var(--bg-card);border-radius:var(--r-md);padding:14px;border:1px solid var(--sage-border);">
+                <div style="font-size:11px;color:var(--sage);font-weight:600;margin-bottom:6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Ready to revisit</div>
+                <p style="font-size:12px;color:var(--text);margin-bottom:4px;">Marcus's film invite</p>
+                <p style="font-size:11px;color:var(--text-muted);">Parked 5 days ago · Your energy is good today</p>
+                <div style="display:flex;gap:6px;margin-top:10px;">
+                  <div style="flex:1;text-align:center;padding:7px;background:var(--sage-dim);border:1px solid var(--sage-border);border-radius:var(--r-sm);font-size:11px;color:var(--sage);">I'm ready</div>
+                  <div style="flex:1;text-align:center;padding:7px;background:var(--lavender-dim);border:1px solid var(--lavender-border);border-radius:var(--r-sm);font-size:11px;color:var(--lavender);">Later still</div>
+                </div>
+              </div>
+              <div style="background:var(--bg-card);border-radius:var(--r-md);padding:14px;border:1px solid var(--border);opacity:0.65;">
+                <div style="font-size:11px;color:var(--text-muted);font-weight:600;margin-bottom:6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Waiting</div>
+                <p style="font-size:12px;color:var(--text);margin-bottom:4px;">Sasha's coffee suggestion</p>
+                <p style="font-size:11px;color:var(--text-muted);">Parked 2 days ago · Will resurface Thursday</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 4: AI -->
+    <section class="section" id="ai">
+      <div class="container">
+        <div class="split-section split-section--reverse reveal">
+          <div class="split-content">
+            <p class="label label--accent split-content__eyebrow">AI Communication Support</p>
+            <h2 class="split-content__title">When words are hard, YES helps you find them.</h2>
+            <p class="split-content__text">
+              For many neurodivergent people, knowing what you want to say and being able to say it the way you mean it are two very different things. Tone is misread. Directness is misunderstood. Important things go unsaid because the right words don't come.
+            </p>
+            <p class="split-content__text">
+              YES's AI communication layer is a private, optional tool — always in your control. Ask it to help you phrase something, soften a message without losing your meaning, or simply give you a starting point when the blank page is too much.
+            </p>
+            <ul class="feature-card__list">
+              <li class="feature-card__list-item">Private — AI suggestions are never visible to recipients</li>
+              <li class="feature-card__list-item">Adjusts tone without changing your meaning or voice</li>
+              <li class="feature-card__list-item">Flags potential misreadings before you send</li>
+              <li class="feature-card__list-item">Helps with conversation starters, declines, and resurfacing old threads</li>
+              <li class="feature-card__list-item">Never required — always optional</li>
+            </ul>
+          </div>
+          <div class="split-visual" style="background:linear-gradient(135deg,rgba(196,160,106,0.08),rgba(165,180,252,0.1));border-color:rgba(196,160,106,0.2);">
+            <div style="width:100%;">
+              <div style="background:var(--bg-card);border-radius:var(--r-md);padding:14px;border:1px solid var(--border);margin-bottom:10px;">
+                <p style="font-size:11px;color:var(--text-muted);font-weight:600;margin-bottom:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Drafting a response to Marcus</p>
+                <div style="background:var(--bg-card-alt);border-radius:var(--r-sm);padding:10px;border:1px solid var(--border);font-size:12px;color:var(--text-secondary);">
+                  "can't come but maybe later idk"
+                </div>
+                <div style="margin:8px 0;font-size:11px;color:var(--text-muted);text-align:center;">↓ AI suggests</div>
+                <div style="background:var(--lavender-dim);border-radius:var(--r-sm);padding:10px;border:1px solid var(--lavender-border);font-size:12px;color:var(--text);">
+                  "I can't make it this time, but I genuinely want to — can we keep this one parked for a better moment?"
+                </div>
+              </div>
+              <div style="background:rgba(165,180,252,0.06);border-radius:var(--r-sm);padding:10px;font-size:11px;color:var(--lavender);text-align:center;">
+                ✓ Same meaning · Warmer tone · Still you
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 5: ENERGY INDICATORS -->
+    <section class="section section--card" id="energy">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="label label--sage section-header__eyebrow">Energy Indicators</p>
+          <h2 class="display-3 section-header__title">Your bandwidth, communicated without words.</h2>
+          <p class="section-header__lead">A simple, self-set signal that gives your network context — without requiring you to explain or justify how you're feeling today.</p>
+        </div>
+
+        <div class="feature-grid feature-grid--3 reveal">
+          <div class="feature-card">
+            <div class="feature-card__icon-wrap feature-card__icon-wrap--sage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/></svg></div>
+            <h3 class="feature-card__title">You Control It</h3>
+            <p class="feature-card__text">Energy indicators are voluntary and updated whenever you choose. There's no algorithm inferring your mood or tracking your activity. You decide what people see — and when.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon-wrap feature-card__icon-wrap--sage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3 class="feature-card__title">Visible Only to Your Circle</h3>
+            <p class="feature-card__text">Energy signals are only visible to people you've explicitly connected with. Strangers or new connections can't see your bandwidth status. Your inner circle sees a gentle signal, not a live tracker.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon-wrap feature-card__icon-wrap--sage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <h3 class="feature-card__title">It Shapes Everything</h3>
+            <p class="feature-card__text">When you're low, the platform quietly surfaces fewer invitations. "Remind Me Later" items auto-pause. Even the visual design of your feed softens. High energy? Your world expands gently.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 6: EXECUTIVE FUNCTION -->
+    <section class="section" id="executive">
+      <div class="container">
+        <div class="split-section reveal">
+          <div class="split-content">
+            <p class="label label--accent split-content__eyebrow">Executive Function Support</p>
+            <h2 class="split-content__title">For when doing the thing is the hardest part.</h2>
+            <p class="split-content__text">
+              Executive dysfunction isn't laziness or avoidance — it's a real neurological barrier to initiating, sustaining, and completing tasks. That includes the task of social connection. YES has tools specifically designed for this.
+            </p>
+            <ul class="feature-card__list">
+              <li class="feature-card__list-item">Micro-step connection actions — respond in one tap</li>
+              <li class="feature-card__list-item">No "compose a message" blank box — structured formats only</li>
+              <li class="feature-card__list-item">Gentle, context-aware reminders that don't punish delay</li>
+              <li class="feature-card__list-item">"Body double" mode for supported async activity (future feature)</li>
+              <li class="feature-card__list-item">Progress isn't lost — conversations stay alive without pressure</li>
+            </ul>
+          </div>
+          <div class="split-visual" style="background:linear-gradient(135deg,rgba(251,211,141,0.1),rgba(165,180,252,0.08));border-color:rgba(251,211,141,0.2);">
+            <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:11px;color:var(--sky);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">One-tap responses</div>
+              <div style="background:var(--bg-card);border-radius:var(--r-md);padding:14px;border:1px solid var(--border);">
+                <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">"Sam posted an activity: quiet study session, online"</p>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <div style="padding:9px;text-align:center;background:var(--sage-dim);border:1px solid var(--sage-border);border-radius:var(--r-sm);font-size:11px;color:var(--sage);">I'm in</div>
+                  <div style="padding:9px;text-align:center;background:var(--lavender-dim);border:1px solid var(--lavender-border);border-radius:var(--r-sm);font-size:11px;color:var(--lavender);">Maybe later</div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);text-align:center;">No drafting required. No overthinking. Just two taps.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 7: STARTERS -->
+    <section class="section section--raised" id="starters">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="label label--accent section-header__eyebrow">Conversation Starters</p>
+          <h2 class="display-3 section-header__title">The hardest part is starting. We built a scaffold for that.</h2>
+          <p class="section-header__lead">Categorised by activity type, energy level, and social format — so the first move doesn't require a blank page.</p>
+        </div>
+
+        <div class="features-starter-grid" style="" class="reveal">
+          <div class="feature-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:var(--s2);">
+              <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg></span>
+              <span class="badge badge--lavender">Low energy</span>
+            </div>
+            <p style="font-size:13px;color:var(--text);line-height:1.55;">"Thinking of watching something quiet this week. Anyone else feel like that? No plans, just leaving this here."</p>
+          </div>
+          <div class="feature-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:var(--s2);">
+              <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg></span>
+              <span class="badge badge--sage">Medium energy</span>
+            </div>
+            <p style="font-size:13px;color:var(--text);line-height:1.55;">"Down for a low-key cafe at some point this week if anyone is. No agenda, just a warm place and decent company."</p>
+          </div>
+          <div class="feature-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:var(--s2);">
+              <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="7" width="20" height="10" rx="4"/></svg></span>
+              <span class="badge badge--sky">Any energy</span>
+            </div>
+            <p style="font-size:13px;color:var(--text);line-height:1.55;">"Anyone want to play something chill online? I can talk or we can just be in the same space quietly."</p>
+          </div>
+          <div class="feature-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:var(--s2);">
+              <span style="display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+              <span class="badge badge--lavender">Low key</span>
+            </div>
+            <p style="font-size:13px;color:var(--text);line-height:1.55;">"Study/work session this afternoon? Online, cameras optional. Just nice not to be alone while working."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 8: SAFETY -->
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="label label--sage section-header__eyebrow">Safe Space Design</p>
+          <h2 class="display-3 section-header__title">Safety isn't a feature. It's the foundation.</h2>
+        </div>
+
+        <div class="feature-grid reveal">
+          <div class="feature-card">
+            <div class="feature-card__icon-wrap feature-card__icon-wrap--sage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3 class="feature-card__title">Community Trust Model</h3>
+            <p class="feature-card__text">YES operates on an invitation-only connection model during early access. You connect with people you already know, not strangers. Connection quality over reach.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card__icon-wrap feature-card__icon-wrap--sage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+            <h3 class="feature-card__title">Zero Dark Patterns</h3>
+            <p class="feature-card__text">No notification manipulation. No red badges designed to create anxiety. No "x people are waiting for your reply" guilt loops. Everything is designed to reduce pressure, not manufacture it.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card__icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3 class="feature-card__title">Visibility You Control</h3>
+            <p class="feature-card__text">You decide what's visible and to whom. Energy status, last active time, response history — all of it is your information. There are no default public settings.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card__icon-wrap feature-card__icon-wrap--sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h3 class="feature-card__title">Content Moderation</h3>
+            <p class="feature-card__text">Built-in tools for soft blocking, easy reporting, and connection pausing — without the social performance of unfriending or the nuclear option of blocking. Soft exits. Quiet safety.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 9: ACCESSIBILITY -->
+    <section class="section section--card" id="accessibility">
+      <div class="container">
+        <div class="split-section reveal">
+          <div class="split-content">
+            <p class="label label--sky split-content__eyebrow">Accessibility First</p>
+            <h2 class="split-content__title">Accessibility isn't a compliance checkbox. It's who we're building for.</h2>
+            <p class="split-content__text">
+              YES is built for neurodivergent people. That means accessibility isn't a layer added later — it's the design foundation. From typography choices to animation settings to interaction patterns, every decision is evaluated against the needs of our core users first.
+            </p>
+            <ul class="feature-card__list">
+              <li class="feature-card__list-item">Full keyboard navigation across all features</li>
+              <li class="feature-card__list-item">WCAG 2.1 AA compliant — minimum, not ceiling</li>
+              <li class="feature-card__list-item">Motion reduced mode — all animations optional</li>
+              <li class="feature-card__list-item">High contrast mode available</li>
+              <li class="feature-card__list-item">Font size adjustable globally without layout breaking</li>
+              <li class="feature-card__list-item">Screen reader optimised throughout</li>
+              <li class="feature-card__list-item">Dyslexia-friendly font option</li>
+            </ul>
+          </div>
+          <div class="split-visual">
+            <div style="width:100%;text-align:center;padding:var(--s4);">
+              <div style="font-family:var(--font-display);font-size:clamp(3rem,8vw,5rem);font-style:italic;color:var(--lavender-light);line-height:1;">Built for<br>everyone.</div>
+              <p style="font-size:var(--text-sm);color:var(--text-muted);margin-top:var(--s3);">WCAG 2.1 AA · ARIA compliant<br>Reduced motion · High contrast ready</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-block cta-block--gradient">
+      <div class="container--tight">
+        <p class="label label--accent cta-block__eyebrow">Early Access</p>
+        <h2 class="cta-block__title">All of this,<br><em>designed for you.</em></h2>
+        <p class="cta-block__lead">Join the YES early access list and be among the first people to try these calmer participation tools.</p>
+        <div class="cta-block__actions">
+          <a href="contact.html" class="btn btn--primary btn--large">Ask a Question</a>
+          <a href="for-who.html" class="btn btn--ghost btn--large">Who is YES for?</a>
+        </div>
+        <p class="cta-block__note">Free to join · Privacy-first · No dark patterns</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__brand-logo">YES<span style="color:var(--lavender)">.</span></a>
+          <p class="footer__brand-tagline">Connection without pressure. Designed with neurodivergent accessibility in mind, open to anyone who values flexible ways to participate.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Product</p>
+          <ul class="footer__links">
+            <li><a href="how-it-works.html" class="footer__link">How It Works</a></li>
+            <li><a href="features.html" class="footer__link">Features</a></li>
+            <li><a href="early-access.html" class="footer__link">Early Access</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Who It's For</p>
+          <ul class="footer__links">
+            <li><a href="for-who.html#adhd" class="footer__link">ADHD</a></li>
+            <li><a href="for-who.html#autism" class="footer__link">Autism</a></li>
+            <li><a href="for-who.html#social-anxiety" class="footer__link">Social Anxiety</a></li>
+            <li><a href="for-who.html#executive-dysfunction" class="footer__link">Executive Dysfunction</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Company</p>
+          <ul class="footer__links">
+            <li><a href="mission.html" class="footer__link">Our Mission</a></li>
+            <li><a href="accessibility.html" class="footer__link">Accessibility</a></li>
+            <li><a href="privacy.html" class="footer__link">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2025 YES.com · All rights reserved</p>
+        <div class="footer__bottom-links">
+          <a href="privacy.html" class="footer__bottom-link">Privacy Policy</a>
+          <a href="terms.html" class="footer__bottom-link">Terms of Service</a>
+          <a href="accessibility.html" class="footer__bottom-link">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

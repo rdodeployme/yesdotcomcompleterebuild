@@ -3,12 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YES">
+  <meta property="og:url" content="https://yes.com/mission.html">
+  <meta property="og:title" content="Our Mission — YES.com">
+  <meta property="og:description" content="YES exists because connection shouldn't require masking, performing, or burning out. We're building the internet we needed.">
+  <meta property="og:image" content="https://yes.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our Mission — YES.com">
+  <meta name="twitter:description" content="YES exists because connection shouldn't require masking, performing, or burning out. We're building the internet we needed.">
+  <meta name="twitter:image" content="https://yes.com/og-image.png">
   <title>Our Mission — YES.com</title>
   <meta name="description" content="YES exists because connection shouldn't require masking, performing, or burning out. We're building the internet we needed." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20260621-status-panel" />
+  <link rel="stylesheet" href="styles.css?v=20260727-navtuck" />
   <style>
     /* ── Mission page specific ── */
     .origin-section {
@@ -278,7 +291,7 @@
   </div>
   <main>
   <!-- Page Hero -->
-  <section class="page-hero">
+  <section class="page-hero page-hero--dark">
     <div class="page-hero-inner">
       <p class="section-eyebrow">Our Mission</p>
       <h1 class="display-2">We're building the internet <em>we needed.</em></h1>
@@ -436,6 +449,37 @@
     </div>
   </section>
 
+  <!-- How YES is funded -->
+  <section class="section section--small" id="funding">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <p class="label label--sage section-header__eyebrow">How it stays free of pressure</p>
+        <h2 class="display-3">How YES pays for itself — <em>without paying for your attention.</em></h2>
+        <p class="section-lead">The features that protect you only hold if the money does too. YES is funded by the people and institutions who want participation to be easier — never by ads, never by data, never by your time on screen.</p>
+      </div>
+      <div class="funding-grid">
+        <article class="funding-card reveal reveal-delay-1">
+          <span class="funding-tag">Free for individuals</span>
+          <h3>Always free to browse, join, and belong.</h3>
+          <p>If you're here to find community, YES is free — and it stays free. No premium tier gates the parts that matter, because access is the whole point.</p>
+        </article>
+        <article class="funding-card reveal reveal-delay-2">
+          <span class="funding-tag">Funded by institutions</span>
+          <h3>The organisations that already serve you pay for the tools.</h3>
+          <p>Local councils, universities, support providers, and wellbeing programs fund YES for their communities — bodies that already have a duty to make participation accessible. They get better-run, better-attended events; you get a calmer way in.</p>
+        </article>
+        <article class="funding-card reveal reveal-delay-3">
+          <span class="funding-tag">Member-supported</span>
+          <h3>Pay-what-you-can, only if you want to.</h3>
+          <p>People who can chip in help keep YES independent. It unlocks nothing and pressures no one — support is a thank-you, never a toll gate.</p>
+        </article>
+      </div>
+      <div class="funding-note reveal">
+        <p><strong>Why this matters:</strong> because our revenue never comes from your attention or your data, the product has no reason to manipulate either. No ads to sell means no feed to optimise, no outrage to farm, no reason to keep you scrolling. For YES, the business model <em>is</em> the ethics.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Future Vision / Ecosystem -->
   <section class="vision-section">
     <div class="section-header reveal">
@@ -452,7 +496,7 @@
         </div>
         <h3>Universities</h3>
         <p>Peer connection, study groups, and social participation — pressure-free, async-first.</p>
-        <span class="ecosystem-label">2025 Roadmap</span>
+        <span class="ecosystem-label">In the pilot</span>
       </div>
       <div class="ecosystem-card reveal reveal-delay-2">
         <div class="ecosystem-icon">
@@ -462,7 +506,7 @@
         </div>
         <h3>Employers</h3>
         <p>Neurodivergent-friendly onboarding, check-ins, and team communication tools.</p>
-        <span class="ecosystem-label">2026 Roadmap</span>
+        <span class="ecosystem-label">On the roadmap</span>
       </div>
       <div class="ecosystem-card reveal reveal-delay-3">
         <div class="ecosystem-icon">
@@ -472,7 +516,7 @@
         </div>
         <h3>Support Providers</h3>
         <p>Therapeutic and peer support integration — structured, safe, and low-barrier.</p>
-        <span class="ecosystem-label">2026 Roadmap</span>
+        <span class="ecosystem-label">On the roadmap</span>
       </div>
       <div class="ecosystem-card reveal reveal-delay-4">
         <div class="ecosystem-icon">
@@ -490,7 +534,7 @@
   <!-- Mission CTA -->
   <section class="origin-section">
     <div class="reveal">
-      <p>YES doesn't exist yet. That's why we're building it.
+      <p>YES is still being built — this pilot is the first working piece. That's why we're sharing it early.
 
 </p>
       <p class="reveal">
@@ -526,7 +570,7 @@
   <footer class="footer" role="contentinfo">
     <div class="container"><div class="footer-bottom">
       <p>&copy; 2026 YES. Connection without pressure.</p>
-      <p><a href="guidelines.html">Community Guidelines</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact</a></p>
+      <p><a href="host.html">Host an event</a> &middot; <a href="safety.html">Trust &amp; Safety</a> &middot; <a href="guidelines.html">Community Guidelines</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact</a></p>
     </div></div>
   </footer>
 
@@ -541,6 +585,6 @@
     }, { threshold: 0.12 });
     revealEls.forEach(el => observer.observe(el));
   </script>
-  <script src="site.js"></script>
+  <script src="site.js?v=20260727-navtuck"></script>
 </body>
 </html>

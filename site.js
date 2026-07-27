@@ -1,4 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Accessibility: skip-to-content link (WCAG 2.4.1) — inserted first so it's the first tab stop
+  const mainEl = document.querySelector("main");
+  if (mainEl) {
+    if (!mainEl.id) mainEl.id = "main-content";
+    if (!document.querySelector(".skip-link")) {
+      const skip = document.createElement("a");
+      skip.href = "#" + mainEl.id;
+      skip.className = "skip-link";
+      skip.textContent = "Skip to content";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+  }
+
   const nav = document.getElementById("nav");
   const menuBtn = document.getElementById("menuBtn");
   const mobileNav = document.getElementById("mobileNav");
@@ -50,8 +63,14 @@ document.addEventListener("DOMContentLoaded", () => {
   buildPreferenceControls();
 
   if (nav) {
+    let lastY = window.scrollY;
     window.addEventListener("scroll", () => {
-      nav.classList.toggle("scrolled", window.scrollY > 20);
+      const y = window.scrollY;
+      nav.classList.toggle("scrolled", y > 20);
+      // Auto-hide: tuck away when scrolling down, reveal when scrolling up or near top.
+      if (y > 220 && y > lastY + 4) nav.classList.add("nav-tuck");
+      else if (y < lastY - 4 || y < 220) nav.classList.remove("nav-tuck");
+      lastY = y;
     }, { passive: true });
   }
 

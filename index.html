@@ -3,617 +3,889 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YES">
+  <meta property="og:url" content="https://yes.com/">
+  <meta property="og:title" content="YES — A community you can join your way.">
+  <meta property="og:description" content="YES helps people find connection, community, events, resources, and support in ways that feel clear, flexible, and low pressure.">
+  <meta property="og:image" content="https://yes.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YES — A community you can join your way.">
+  <meta name="twitter:description" content="YES helps people find connection, community, events, resources, and support in ways that feel clear, flexible, and low pressure.">
+  <meta name="twitter:image" content="https://yes.com/og-image.png">
   <title>YES — A community you can join your way.</title>
   <meta name="description" content="YES helps people find connection, community, events, resources, and support in ways that feel clear, flexible, and low pressure.">
-  <meta property="og:title" content="YES — A community you can join your way.">
-  <meta property="og:description" content="Designed with neurodivergent accessibility in mind, YES is open to anyone who wants calmer, clearer ways to connect and participate.">
+  <meta name="theme-color" content="#211a2e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20260621-status-panel">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+  <script>document.documentElement.className+=' js';</script>
 <style>
-/* ── index.html mobile ── */
-@media (max-width: 768px) {
-  .hero__title { font-size: clamp(2rem, 7vw, 3.5rem); }
-  .comparison-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 0.5rem; }
+/* ============================================================
+   YES.COM — Homepage · Nightfall Broadsheet edition
+   Dark, editorial, kinetic — the interaction is the hero.
+   Calm by default; motion is a guest, not a host.
+   ============================================================ */
+
+:root{
+  /* Light surfaces (body) */
+  --bg:#FAF8F3; --bg-2:#F5F1EA; --bg-3:#EFEAE1; --card:#FFFFFF; --card-2:#FBF8F3;
+  /* Dark surfaces (hero / feature bands) */
+  --ink-bg:#211a2e; --ink-bg-2:#191324; --ink-line:rgba(240,235,228,.14); --ink-line-2:rgba(240,235,228,.09);
+  --ink-cream:#F4EFE7; --ink-cream-2:#CBC2D2; --ink-cream-3:#948AA6;
+  /* Ink (text on light) */
+  --ink:#1E1C22; --ink-2:#4A4550; --ink-3:#736D7A; --ink-on:#FBF9F5;
+  /* Brand */
+  --lav:#4B3B63; --lav-2:#7C63A0; --lav-3:#B49BDA; --lav-wash:rgba(124,99,160,.10);
+  --sage:#496D55; --sage-2:#7CA588; --sage-wash:rgba(110,145,121,.14);
+  --sky:#3F6C8C; --sky-wash:rgba(96,140,170,.14);
+  --amber:#9A5F30; --amber-2:#D19A63; --amber-wash:rgba(197,138,84,.14);
+  /* Lines */
+  --line:#E7E0D6; --line-2:#D8CFC2; --line-soft:rgba(75,59,99,.10);
+  /* Type */
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+  /* Motion */
+  --e:cubic-bezier(.22,1,.36,1); --e-soft:cubic-bezier(.4,0,.2,1);
+  --wrap:1200px;
+  --sh-1:0 1px 2px rgba(30,28,34,.04),0 4px 16px rgba(30,28,34,.05);
+  --sh-2:0 2px 6px rgba(30,28,34,.05),0 14px 40px rgba(30,28,34,.09);
+  --sh-3:0 30px 80px -20px rgba(43,32,60,.30),0 8px 24px rgba(30,28,34,.10);
+  --ring:0 0 0 3px rgba(180,155,218,.5);
 }
-@media (max-width: 480px) {
-  .hero__title { font-size: clamp(1.75rem, 8vw, 2.5rem); }
-  .hero__actions { flex-direction: column; align-items: stretch; }
-  .hero__actions .btn { text-align: center; }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:16px}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:1.0625rem;line-height:1.62;font-weight:400;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
 }
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit;color:inherit}
+ul,ol{list-style:none}
+::selection{background:var(--lav-3);color:#1a1420}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:8px}
+.skip-link{position:fixed;top:10px;left:10px;z-index:200;background:var(--lav);color:#fff;font-weight:600;font-size:.9rem;padding:.65em 1.1em;border-radius:10px;box-shadow:0 8px 24px -6px rgba(0,0,0,.4);transform:translateY(-160%);transition:transform .2s var(--e)}
+.skip-link:focus{transform:none;outline:2px solid #fff;outline-offset:2px}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.wrap--tight{max-width:780px}
+.rule{height:1px;background:var(--ink-line);border:0}
+
+/* Kickers / eyebrows — broadsheet small caps */
+.kicker{display:inline-flex;align-items:center;gap:.7em;font-size:.72rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--lav-2);box-shadow:0 0 0 4px var(--lav-wash)}
+.kicker--sage .dot{background:var(--sage);box-shadow:0 0 0 4px var(--sage-wash)}
+.kicker--amber .dot{background:var(--amber);box-shadow:0 0 0 4px var(--amber-wash)}
+.kicker--on-dark{color:var(--ink-cream-3)}
+.kicker--on-dark .dot{background:var(--lav-3);box-shadow:0 0 0 4px rgba(180,155,218,.16)}
+
+/* Buttons */
+.btn{--bg:transparent;--fg:var(--ink);--bd:var(--line-2);
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  font-size:.94rem;font-weight:600;letter-spacing:.01em;padding:.82em 1.4em;border-radius:999px;
+  border:1px solid var(--bd);background:var(--bg);color:var(--fg);position:relative;
+  transition:transform .3s var(--e),box-shadow .3s var(--e),background .25s,border-color .25s;will-change:transform}
+.btn svg{width:1.05em;height:1.05em}
+.btn:hover{transform:translateY(-2px)}
+.btn .arw{transition:transform .3s var(--e)}
+.btn:hover .arw{transform:translateX(3px)}
+.btn--primary{--bg:var(--lav);--fg:var(--ink-on);--bd:var(--lav);box-shadow:0 6px 20px -6px rgba(75,59,99,.5)}
+.btn--primary:hover{background:#3d2f52;box-shadow:0 12px 30px -8px rgba(75,59,99,.55)}
+.btn--ghost{--bg:rgba(255,255,255,.6);--fg:var(--ink);backdrop-filter:blur(6px)}
+.btn--ghost:hover{background:#fff;border-color:var(--lav-3)}
+.btn--lg{padding:1em 1.7em;font-size:1rem}
+/* On dark */
+.btn--cream{--bg:var(--ink-cream);--fg:#241c30;--bd:var(--ink-cream);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.btn--cream:hover{background:#fff}
+.btn--outline{--bg:rgba(255,255,255,.04);--fg:var(--ink-cream);--bd:rgba(240,235,228,.28)}
+.btn--outline:hover{background:rgba(255,255,255,.1);border-color:rgba(240,235,228,.6)}
+
+/* ===== NAV ===== */
+html{scroll-padding-top:96px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:transform .4s var(--e);will-change:transform}
+.nav.nav-tuck{transform:translateY(-135%)}
+.nav__bar{margin:14px auto 0;max-width:var(--wrap);display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:12px 14px 12px 22px;border-radius:999px;position:relative;
+  background:rgba(33,26,46,.55);border:1px solid rgba(240,235,228,.10);backdrop-filter:blur(16px) saturate(1.2);
+  transition:box-shadow .4s var(--e),background .4s,border-color .4s}
+.nav.is-scrolled .nav__bar{background:rgba(25,19,36,.9);border-color:rgba(240,235,228,.14);box-shadow:0 12px 40px -12px rgba(0,0,0,.6)}
+.brand{display:inline-flex;align-items:baseline;gap:2px;font-family:var(--serif);font-size:1.6rem;font-weight:600;
+  letter-spacing:.02em;line-height:1;color:var(--ink-cream)}
+.brand .d{width:7px;height:7px;border-radius:50%;background:var(--lav-3);display:inline-block;margin-left:3px;
+  transform:translateY(-1px);transition:transform .4s var(--e),background .4s}
+.brand:hover .d{transform:translateY(-1px) scale(1.5);background:var(--sage-2)}
+.nav__links{display:flex;align-items:center;gap:2px}
+.nav__links a{font-size:.88rem;font-weight:500;color:var(--ink-cream-2);padding:.5em .78em;border-radius:999px;transition:color .2s,background .2s}
+.nav__links a:hover{color:var(--ink-cream);background:rgba(255,255,255,.08)}
+.nav__right{display:flex;align-items:center;gap:10px}
+.nav__prog{position:absolute;left:22px;right:22px;bottom:6px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--lav-3),var(--sage-2));transform-origin:left;transform:scaleX(var(--p,0));opacity:0;transition:opacity .4s}
+.nav.is-scrolled .nav__prog{opacity:.6}
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(240,235,228,.2);
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.05)}
+.burger span{width:16px;height:1.5px;background:var(--ink-cream);border-radius:2px}
+
+/* ===== HERO (dark broadsheet) ===== */
+.hero{position:relative;background:var(--ink-bg);color:var(--ink-cream);overflow:hidden;isolation:isolate;
+  padding:118px 0 64px}
+.hero__canvas{position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(80% 60% at 12% 6%, rgba(124,99,160,.42), transparent 60%),
+    radial-gradient(70% 60% at 92% 20%, rgba(63,108,140,.30), transparent 62%),
+    radial-gradient(80% 70% at 78% 108%, rgba(110,145,121,.34), transparent 60%),
+    radial-gradient(60% 50% at 40% 120%, rgba(197,138,84,.16), transparent 60%),
+    linear-gradient(180deg,#241c33,#191324)}
+.hero__embers{position:absolute;inset:0;z-index:-2;pointer-events:none;filter:blur(52px);opacity:.7}
+.hero__embers span{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 30s var(--e-soft) infinite alternate}
+.hero__embers .e1{width:38vw;height:38vw;left:2vw;top:-6vw;background:radial-gradient(circle,rgba(150,120,210,.5),transparent 68%)}
+.hero__embers .e2{width:34vw;height:34vw;right:2vw;bottom:-8vw;background:radial-gradient(circle,rgba(120,165,136,.45),transparent 68%);animation-duration:36s;animation-delay:-8s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3vw,2vw) scale(1.12)}100%{transform:translate(-2vw,3vw) scale(1.05)}}
+.hero__grid{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--ink-line-2) 1px,transparent 1px),linear-gradient(90deg,var(--ink-line-2) 1px,transparent 1px);
+  background-size:72px 72px;-webkit-mask-image:radial-gradient(120% 90% at 50% 0,#000 40%,transparent 82%);mask-image:radial-gradient(120% 90% at 50% 0,#000 40%,transparent 82%)}
+
+/* Masthead line */
+.masthead{display:flex;align-items:center;gap:20px;padding-bottom:16px}
+.masthead__word{font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.02em;color:var(--ink-cream);white-space:nowrap}
+.masthead__meta{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-cream-3);white-space:nowrap}
+.masthead__meta span{display:inline-flex;gap:.6em;align-items:center}
+
+.hero__inner{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:44px 0 40px}
+
+.hero__eyebrow{margin-bottom:22px}
+.hero__title{font-family:var(--serif);font-weight:500;line-height:1;letter-spacing:-.02em;
+  font-size:clamp(3.1rem,7.6vw,6.9rem);color:var(--ink-cream)}
+.hero__title .ln{display:block}
+/* Kinetic rotating word */
+.kw-slot{display:inline-block;position:relative;color:var(--lav-3);font-style:italic}
+.kw{display:inline-block;transition:opacity .5s var(--e),transform .5s var(--e)}
+.kw.swap{opacity:0;transform:translateY(.28em)}
+/* highlight bar removed — the lavender italic word stands on its own */
+.hero__lead{font-size:1.18rem;line-height:1.6;color:var(--ink-cream-2);max-width:40ch;margin:30px 0 0}
+.hero__lead b{color:var(--ink-cream);font-weight:600}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* Reveal helper */
+.rise{transition:opacity .9s var(--e),transform .9s var(--e)}
+.js .rise{opacity:0;transform:translateY(22px)}
+.is-in .rise,.rise.in{opacity:1;transform:none}
+.hero__copy .rise:nth-child(1){transition-delay:.05s}
+.hero__copy .rise:nth-child(2){transition-delay:.14s}
+.hero__copy .rise:nth-child(3){transition-delay:.24s}
+.hero__copy .rise:nth-child(4){transition-delay:.34s}
+
+/* ===== HERO INTERACTIVE DEMO (glass on dark) ===== */
+.demo{background:rgba(255,255,255,.045);border:1px solid var(--ink-line);border-radius:24px;
+  padding:22px 22px 24px;backdrop-filter:blur(10px);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.demo__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.demo__label{display:flex;flex-direction:column;gap:3px}
+.demo__label .t{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-cream-3)}
+.demo__label strong{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--ink-cream)}
+.demo__val{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--lav-3);transition:color .4s;line-height:1}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(0,0,0,.22);border-radius:13px;padding:5px;position:relative;border:1px solid var(--ink-line-2)}
+.seg__thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:9px;
+  background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:transform .5s var(--e),background .5s;z-index:0}
+.seg button{position:relative;z-index:1;padding:.62em 0;border-radius:9px;font-weight:600;font-size:.88rem;color:var(--ink-cream-3);transition:color .35s}
+.seg button[aria-pressed="true"]{color:var(--ink-cream)}
+.demo__hint{font-size:.85rem;line-height:1.5;color:var(--ink-cream-2);margin:14px 2px 4px;min-height:2.5em}
+.demo__hint b{color:var(--ink-cream)}
+.feed{display:grid;gap:9px;margin-top:12px}
+.hev{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:13px;
+  background:rgba(255,255,255,.05);border:1px solid var(--ink-line-2);border-radius:14px;padding:11px 13px;
+  transition:transform .55s var(--e),border-color .45s,background .45s,box-shadow .45s;will-change:transform}
+.hev.top{border-color:rgba(124,165,136,.5);background:rgba(124,165,136,.12);box-shadow:0 8px 24px -12px rgba(124,165,136,.5)}
+.hev__g{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;background:rgba(255,255,255,.07)}
+.hev__t{font-weight:600;font-size:.92rem;color:var(--ink-cream);line-height:1.2}
+.hev__s{display:flex;align-items:center;gap:8px}
+.hev__fit{font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sage-2);opacity:0;transition:opacity .4s}
+.hev.top .hev__fit,.hev__fit.show{opacity:1}
+.hev__bars{display:flex;gap:3px}
+.hev__bars i{width:5px;height:15px;border-radius:2px;background:rgba(240,235,228,.18);transition:background .45s,height .45s}
+.hev__bars i.on{background:var(--sage-2)}
+.demo__foot{display:flex;align-items:center;gap:.55em;font-size:.76rem;color:var(--ink-cream-3);margin-top:15px}
+.demo__foot svg{width:14px;height:14px;color:var(--sage-2);flex:none}
+
+/* Hero trust row */
+.hero__trust{display:flex;flex-wrap:wrap;gap:10px 26px;padding:22px 0 4px}
+.hero__trust span{display:inline-flex;align-items:center;gap:.55em;font-size:.82rem;color:var(--ink-cream-2)}
+.hero__trust svg{width:15px;height:15px;color:var(--sage-2);flex:none}
+
+/* ===== SECTION SHELL ===== */
+.sect{position:relative;padding:96px 0}
+.sect--raised{background:var(--bg-2)}
+.sect--ink{background:var(--ink-bg);color:var(--ink-cream)}
+.shead{max-width:660px}
+.shead h2{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.01em;font-size:clamp(2.2rem,4.6vw,3.7rem);margin:18px 0 0}
+.shead p{color:var(--ink-2);font-size:1.12rem;margin-top:18px;max-width:54ch}
+.sect--ink .shead h2{color:var(--ink-cream)}
+.sect--ink .shead p{color:var(--ink-cream-2)}
+.shead--rule{border-top:1px solid var(--line);padding-top:26px}
+
+/* ===== TRUST MARQUEE (bridge) ===== */
+.trust{padding:30px 0;border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg)}
+.trust__mask{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}
+.marquee:hover{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.tpill{display:inline-flex;align-items:center;gap:.6em;white-space:nowrap;padding:.62em 1.1em;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);font-size:.88rem;font-weight:500;color:var(--ink);box-shadow:var(--sh-1)}
+.tpill svg{width:16px;height:16px;color:var(--sage);flex:none}
+
+/* ===== WHY / PROBLEM ===== */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden;
+  transition:transform .5s var(--e),box-shadow .5s var(--e),border-color .5s}
+.pcard::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+  background:radial-gradient(120% 80% at 100% 0,var(--lav-wash),transparent 60%);opacity:0;transition:opacity .5s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--line-2)}
+.pcard:hover::after{opacity:1}
+.pcard__ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--lav-wash);color:var(--lav);margin-bottom:18px}
+.pcard__ic svg{width:22px;height:22px}
+.pcard h3{font-family:var(--serif);font-size:1.55rem;font-weight:600;line-height:1.15}
+.pcard p{color:var(--ink-2);font-size:.98rem;margin-top:10px}
+.pcard:nth-child(2) .pcard__ic{background:var(--sage-wash);color:var(--sage)}
+.pcard:nth-child(3) .pcard__ic{background:var(--amber-wash);color:var(--amber)}
+
+/* ===== RHYTHM STEPS ===== */
+.rhythm{margin-top:56px}
+.rhythm__track{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+.rhythm__track::before{content:"";position:absolute;top:22px;left:8%;right:8%;height:2px;z-index:0;
+  background:repeating-linear-gradient(90deg,var(--line-2) 0 8px,transparent 8px 16px)}
+.rstep{position:relative;z-index:1;text-align:center;padding:0 6px}
+.rstep__n{width:46px;height:46px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--lav);background:#fff;border:1px solid var(--line);box-shadow:var(--sh-1)}
+.rstep h4{font-size:1.05rem;font-weight:600}
+.rstep p{color:var(--ink-2);font-size:.92rem;margin-top:8px}
+
+/* ===== LANGUAGE GROUPS ===== */
+.langsec{background:
+   radial-gradient(90% 90% at 100% 0,var(--lav-wash),transparent 55%),
+   radial-gradient(90% 90% at 0 100%,var(--sage-wash),transparent 55%),
+   var(--bg-2);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lang-rail{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.lchip{display:inline-flex;align-items:center;gap:.55em;padding:.58em .95em;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.92rem;color:var(--ink);
+  box-shadow:var(--sh-1);transition:transform .25s var(--e),border-color .25s,background .25s,box-shadow .25s}
+.lchip:hover{transform:translateY(-2px);border-color:var(--lav-3)}
+.lchip[aria-pressed="true"]{background:var(--lav);color:var(--ink-on);border-color:var(--lav);box-shadow:0 8px 22px -8px rgba(75,59,99,.5)}
+.lchip .mono{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.82rem;background:var(--lav-wash);color:var(--lav)}
+.lchip[aria-pressed="true"] .mono{background:rgba(255,255,255,.22);color:#fff}
+.lchip small{font-weight:500;color:var(--ink-3);font-size:.76rem}
+.lchip[aria-pressed="true"] small{color:rgba(255,255,255,.72)}
+
+.lang-feature{display:grid;grid-template-columns:.92fr 1.08fr;margin-top:22px;border-radius:24px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--sh-2);background:var(--card)}
+.lang-hello{padding:40px 36px;background:linear-gradient(160deg,#3a2e50,#2a2038);color:var(--ink-cream);position:relative;overflow:hidden}
+.lang-hello::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:40px 40px;-webkit-mask-image:radial-gradient(120% 80% at 100% 0,#000,transparent 70%);mask-image:radial-gradient(120% 80% at 100% 0,#000,transparent 70%)}
+.lang-hello__k{position:relative;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-cream-2);margin-bottom:16px}
+.lang-hello .hi{position:relative;font-family:var(--serif);font-size:clamp(2.3rem,3.6vw,3.4rem);font-weight:600;line-height:1.04;
+  unicode-bidi:plaintext;transition:opacity .35s var(--e)}
+.lang-hello .rom{position:relative;color:var(--ink-cream-2);font-size:.95rem;margin-top:10px;transition:opacity .35s var(--e)}
+.lang-hello .stat{position:relative;display:flex;gap:30px;margin-top:30px}
+.lang-hello .stat b{font-family:var(--serif);font-size:1.9rem;font-weight:600;display:block;line-height:1;color:var(--ink-cream)}
+.lang-hello .stat span{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-cream-2);margin-top:5px;display:block}
+.lang-body{padding:34px 36px;display:flex;flex-direction:column;justify-content:center}
+.host{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card-2)}
+.host .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:1rem;background:linear-gradient(135deg,var(--sage-2),var(--sage))}
+.host h4{font-size:1.02rem;font-weight:600}
+.host p{color:var(--ink-2);font-size:.9rem;margin-top:5px;line-height:1.5}
+.lang-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.lang-cta .btn{font-size:.9rem;padding:.72em 1.2em}
+
+.lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.lgcard{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+  text-align:left;transition:transform .25s var(--e),border-color .25s,box-shadow .25s}
+.lgcard:hover{transform:translateY(-2px);border-color:var(--lav-3);box-shadow:var(--sh-1)}
+.lgcard[aria-pressed="true"]{border-color:var(--lav);box-shadow:0 0 0 1px var(--lav)}
+.lgcard .mono{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:.95rem;background:var(--lav-wash);color:var(--lav)}
+.lgcard b{font-size:.92rem;display:block;line-height:1.2}
+.lgcard small{color:var(--ink-3);font-size:.76rem}
+.lang-note{margin-top:24px;font-size:.92rem;color:var(--ink-2)}
+.lang-note a{color:var(--lav);font-weight:600;border-bottom:1px solid var(--lav-3)}
+@media (max-width:820px){
+  .lang-feature{grid-template-columns:1fr}
+  .lang-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ===== SETTINGS SHOWCASE ===== */
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.panel{background:rgba(255,255,255,.04);border:1px solid var(--ink-line);border-radius:24px;padding:28px;backdrop-filter:blur(8px)}
+.panel__hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.panel__hd h3{font-family:var(--serif);font-size:1.5rem;color:var(--ink-cream);font-weight:600}
+.panel__hd .st{font-size:.76rem;font-weight:600;color:var(--lav-3);background:rgba(180,155,218,.16);padding:.4em .8em;border-radius:999px}
+.bars{display:flex;gap:8px;margin-bottom:22px}
+.bars i{flex:1;height:12px;border-radius:6px;background:rgba(240,235,228,.12)}
+.bars i.on{background:linear-gradient(90deg,var(--lav-3),var(--sage-2))}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--ink-line-2);font-size:.92rem;color:var(--ink-cream-2)}
+.srow strong{color:var(--ink-cream);font-weight:600;font-size:.86rem}
+.outcomes{display:grid;gap:18px}
+.oc{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.oc__n{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:.9rem;background:rgba(180,155,218,.16);color:var(--lav-3)}
+.oc h4{font-size:1.05rem;color:var(--ink-cream)}
+.oc p{color:var(--ink-cream-2);font-size:.94rem;margin-top:4px}
+
+/* ===== FAQ ===== */
+.faq{margin-top:44px;max-width:840px}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa__q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4px;text-align:left;font-size:1.12rem;font-weight:600;color:var(--ink)}
+.qa__ic{position:relative;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.qa__ic::before,.qa__ic::after{content:"";position:absolute;width:11px;height:1.5px;background:var(--ink-2);border-radius:2px;transition:opacity .3s}
+.qa__ic::after{transform:rotate(90deg)}
+.qa[open] .qa__ic{background:var(--lav);border-color:var(--lav)}
+.qa[open] .qa__ic::before,.qa[open] .qa__ic::after{background:#fff}
+.qa[open] .qa__ic::after{opacity:0}
+.qa__a{overflow:hidden;color:var(--ink-2);font-size:1rem;line-height:1.6;padding:0 60px 0 4px}
+.qa__a p{padding-bottom:22px}
+details.qa summary{list-style:none;cursor:pointer}
+details.qa summary::-webkit-details-marker{display:none}
+
+/* ===== FINAL CTA ===== */
+.final{position:relative;padding:112px 0;overflow:hidden;text-align:center;isolation:isolate;background:var(--ink-bg)}
+.final__bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 120% at 50% -10%,#5b4878,#3a2e50 55%,#241c30)}
+.final__bg::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+.final h2{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.01em;font-size:clamp(2.5rem,6vw,4.8rem);color:var(--ink-cream);margin:20px 0 0}
+.final h2 em{font-style:italic;color:var(--lav-3)}
+.final p{color:var(--ink-cream-2);font-size:1.15rem;margin:22px auto 0;max-width:46ch}
+.final__cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.final__note{color:var(--ink-cream-3);font-size:.86rem;margin-top:26px}
+
+/* ===== FOOTER ===== */
+.foot{background:var(--ink-bg-2);border-top:1px solid var(--ink-line);padding:64px 0 30px;position:relative;z-index:1;color:var(--ink-cream-2)}
+.foot__grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot__brand .brand{font-size:1.8rem}
+.foot__tag{color:var(--ink-cream-2);font-size:.95rem;margin-top:14px;max-width:34ch}
+.foot__col h5{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-cream-3);margin-bottom:14px}
+.foot__col a{display:block;color:var(--ink-cream-2);font-size:.92rem;padding:5px 0;transition:color .2s,transform .2s var(--e)}
+.foot__col a:hover{color:var(--ink-cream);transform:translateX(3px)}
+.foot__bot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--ink-line);font-size:.84rem;color:var(--ink-cream-3)}
+.foot__bot a{color:var(--ink-cream-3)}.foot__bot a:hover{color:var(--ink-cream)}
+.foot__bot .lks{display:flex;gap:20px;flex-wrap:wrap}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:980px){
+  .hero__inner{grid-template-columns:1fr;gap:40px}
+  .masthead__meta{display:none}
+  .showcase{grid-template-columns:1fr;gap:32px}
+  .pgrid{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr 1fr;gap:32px}
+  .nav__links{display:none}
+  .burger{display:flex}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .hero{padding:104px 0 52px}
+  .rhythm__track{grid-template-columns:1fr;gap:20px}
+  .rhythm__track::before{display:none}
+  .foot__grid{grid-template-columns:1fr}
+  .foot__bot{flex-direction:column;align-items:flex-start}
+  .hero__trust{gap:8px 18px}
+}
+
+/* ===== MOTION RESPECT — the whole point of YES ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .rise{opacity:1;transform:none}
+  .kw.swap{opacity:1;transform:none}
+  .hero__embers span{animation:none}
+  .kw-slot::after{--u:1}
+}
+
+/* mobile drawer */
+.drawer{position:fixed;inset:0;z-index:70;background:rgba(25,19,36,.98);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;justify-content:center;gap:4px;padding:40px;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{font-family:var(--serif);font-size:1.8rem;font-weight:500;color:var(--ink-cream);padding:.3em 0;border-bottom:1px solid var(--ink-line)}
+.drawer a.lav{color:var(--lav-3)}
+.drawer__x{position:absolute;top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,235,228,.2);display:grid;place-items:center;font-size:1.4rem;color:var(--ink-cream)}
 </style>
 </head>
 <body>
 
-  <!-- NAVIGATION -->
-  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <div class="nav__inner">
-        <a href="index.html" class="nav__logo" aria-label="YES home">
-          YES<span class="nav__logo-dot"></span>
-        </a>
-        <ul class="nav__links" role="list">
-          <li><a href="how-it-works.html" class="nav__link">How It Works</a></li>
-          <li><a href="whats-on.html" class="nav__link">What's On</a></li>
-          <li><a href="calendar.html" class="nav__link">Calendar</a></li><li><a href="community.html" class="nav__link">Community</a></li><li><a href="profiles.html" class="nav__link">Profiles</a></li><li><a href="explore.html" class="nav__link">Explore</a></li><li><a href="first-time.html" class="nav__link">First Time?</a></li>
-          <li><a href="resources.html" class="nav__link">Resources</a></li>
-        </ul>
-        <div class="nav__actions">
-          <a href="contact.html" class="btn btn--primary" aria-label="Ask YES a question">Ask a Question</a>
-          <button class="nav__hamburger" aria-label="Open menu" aria-expanded="false" id="menuBtn">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
+<a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- MOBILE NAV -->
-  <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
-    <a href="index.html" class="mobile-nav__link">Home</a>
-    <a href="how-it-works.html" class="mobile-nav__link">How It Works</a>
-    <a href="whats-on.html" class="mobile-nav__link">What's On</a>
-    <a href="calendar.html" class="mobile-nav__link">Calendar</a><a href="community.html" class="mobile-nav__link">Community</a><a href="profiles.html" class="mobile-nav__link">Profiles</a><a href="explore.html" class="mobile-nav__link">Explore</a><a href="ways-to-join.html" class="mobile-nav__link">Ways to Join In</a>
-    <a href="first-time.html" class="mobile-nav__link">First Time?</a>
-    <a href="resources.html" class="mobile-nav__link">Resources</a>
-    <a href="contact.html" class="mobile-nav__link text-lavender">Ask a Question →</a>
+<!-- NAV -->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav__bar">
+    <a href="index.html" class="brand" aria-label="YES home">YES<span class="d" aria-hidden="true"></span></a>
+    <ul class="nav__links">
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="whats-on.html">What's On</a></li>
+      <li><a href="calendar.html">Calendar</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="first-time.html">First Time?</a></li>
+      <li><a href="resources.html">Resources</a></li>
+    </ul>
+    <div class="nav__right">
+      <a href="contact.html" class="btn btn--cream">Ask a Question</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__prog" id="prog" aria-hidden="true"></div>
   </div>
-  <main>
+</nav>
 
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="hero__grid-lines" aria-hidden="true"></div>
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer" role="dialog" aria-label="Menu" aria-hidden="true">
+  <button class="drawer__x" id="drawerX" aria-label="Close menu">×</button>
+  <a href="how-it-works.html">How It Works</a>
+  <a href="whats-on.html">What's On</a>
+  <a href="calendar.html">Calendar</a>
+  <a href="community.html">Community</a>
+  <a href="explore.html">Explore</a>
+  <a href="first-time.html">First Time?</a>
+  <a href="resources.html">Resources</a>
+  <a href="contact.html" class="lav">Ask a Question →</a>
+</div>
 
-      <div class="container">
-        <div class="hero__inner">
+<main id="main">
 
-          <!-- Content -->
-          <div class="hero__content">
-            <div class="hero__eyebrow">
-              <span class="hero__eyebrow-dot" aria-hidden="true"></span>
-              Browse first · join when you're ready
-            </div>
+<!-- HERO -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="hero__canvas" aria-hidden="true"></div>
+  <div class="hero__embers" aria-hidden="true"><span class="e1"></span><span class="e2"></span></div>
+  <div class="hero__grid" aria-hidden="true"></div>
 
-            <h1 class="hero__title" id="hero-title">
-              A community<br>
-              you can join<br>
-              <em>your way.</em>
-            </h1>
-
-            <p class="hero__lead">
-              Find events, resources, and people that make connection feel clearer, calmer, and less pressured. YES is designed with neurodivergent accessibility in mind, and open to anyone who values flexible ways to participate. No diagnosis is required.
-            </p>
-
-            <div class="hero__actions">
-              <a href="whats-on.html" class="btn btn--primary btn--large">
-                See what's on
-              </a>
-              <a href="first-time.html" class="btn btn--ghost btn--large">
-                First time here?
-              </a>
-            </div>
-
-            <p class="hero__note">Browse first · no diagnosis required · attend quietly · bring someone with you · leave early if you need to</p>
-          </div>
-
-          <!-- UI Mockup -->
-          <div class="mockup-wrapper" aria-label="YES app interface preview" role="img">
-
-            <!-- Floating reminder card (top right) -->
-            <div class="mockup-reminder" aria-hidden="true">
-              <div class="mockup-reminder__tag">
-                <span class="mockup-reminder__tag-dot"></span>
-                Gentle Reminder
-              </div>
-              <p class="mockup-reminder__text">"Marcus's invite is still there — whenever you're ready."</p>
-              <p class="mockup-reminder__sub">5 days ago · No rush.</p>
-            </div>
-
-            <!-- Main phone mockup -->
-            <div class="mockup-phone" aria-hidden="true">
-              <div class="mockup-phone__bar">
-                <span class="mockup-phone__logo">YES</span>
-                <div class="mockup-energy" aria-label="3 of 5 energy">
-                  <span class="mockup-energy__dot active"></span>
-                  <span class="mockup-energy__dot active"></span>
-                  <span class="mockup-energy__dot active"></span>
-                  <span class="mockup-energy__dot"></span>
-                  <span class="mockup-energy__dot"></span>
-                </div>
-              </div>
-
-              <div class="mockup-phone__body">
-                <div class="mockup-card">
-                  <div class="mockup-card__header">
-                    <div class="mockup-avatar" aria-hidden="true">M</div>
-                    <span class="mockup-card__name">Marcus</span>
-                    <span class="mockup-card__time">just now</span>
-                  </div>
-                  <p class="mockup-card__message">
-                    "Considering a small virtual watch party for the new Marvel movie — relaxed vibes, cameras/mics optional."
-                  </p>
-                  <div class="mockup-responses">
-                    <div class="mockup-btn mockup-btn--yes">✓ I'm in!</div>
-                    <div class="mockup-btn mockup-btn--maybe">↩ Maybe Another Time</div>
-                    <div class="mockup-btn mockup-btn--remind">Remind Me Later</div>
-                  </div>
-                  <p class="mockup-no-pressure">No ghost. No rejection. Just softer options.</p>
-                </div>
-
-                <div class="mockup-card" style="padding: 10px 14px;">
-                  <div style="display:flex; align-items:center; gap:8px;">
-                    <div class="mockup-avatar" style="background: linear-gradient(135deg, var(--sage), var(--sky)); font-size:10px;">S</div>
-                    <div>
-                      <div style="font-size:11px; color:var(--text); font-weight:500;">Simone suggested</div>
-                      <div style="font-size:11px; color:var(--text-muted);">Board games evening — low key</div>
-                    </div>
-                    <span style="margin-left:auto; font-size:10px; background:var(--sage-dim); color:var(--sage); border:1px solid var(--sage-border); padding:3px 8px; border-radius:20px;">Remind me</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Energy card (bottom left) -->
-            <div class="mockup-energy-card" aria-hidden="true">
-              <div class="mockup-energy-card__label">Your energy today</div>
-              <div class="mockup-energy-dots">
-                <span class="on"></span>
-                <span class="on"></span>
-                <span class="on"></span>
-                <span class="off"></span>
-                <span class="off"></span>
-              </div>
-              <p class="mockup-energy-card__text">Medium. Good time to browse, lower pressure to respond.</p>
-            </div>
-
-          </div><!-- /mockup-wrapper -->
-        </div>
+  <div class="wrap">
+    <!-- masthead -->
+    <div class="masthead">
+      <span class="masthead__word">Connection without pressure</span>
+      <div class="masthead__meta">
+        <span>Est. 2026</span><span>·</span><span>No diagnosis required</span><span>·</span><span>Pilot preview</span>
       </div>
-    </section>
+    </div>
+    <hr class="rule">
 
-    <!-- TRUST PANEL -->
-    <section class="trust-strip" aria-labelledby="trust-title">
-      <div class="container">
-        <div class="trust-strip__inner">
-          <div class="trust-strip__intro">
-            <p class="label label--sage">Built for steadier connection</p>
-            <h2 id="trust-title">The small things that make YES feel safer.</h2>
-          </div>
-
-          <div class="trust-grid" role="list">
-            <div class="trust-item" role="listitem">
-              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 18a8 8 0 100-16 8 8 0 000 16z" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              <span class="trust-item__text">Neuroinclusive, no diagnosis required</span>
-            </div>
-
-            <div class="trust-item" role="listitem">
-              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <rect x="3" y="11" width="14" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M6 11V7a4 4 0 018 0v4" stroke="currentColor" stroke-width="1.5"/>
-              </svg>
-              <span class="trust-item__text">Your data stays yours</span>
-            </div>
-
-            <div class="trust-item" role="listitem">
-              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 2L12.39 7.26L18 8.11L14 12L15.18 18L10 15.27L4.82 18L6 12L2 8.11L7.61 7.26L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              </svg>
-              <span class="trust-item__text">No algorithmic pressure</span>
-            </div>
-
-            <div class="trust-item" role="listitem">
-              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M3 6h14M3 10h14M3 14h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              <span class="trust-item__text">Async by design</span>
-            </div>
-
-            <div class="trust-item" role="listitem">
-              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              <span class="trust-item__text">No dark patterns, ever</span>
-            </div>
-
-            <div class="trust-item" role="listitem">
-              <svg class="trust-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M3 5h14v10H3zM7 5V3h6v2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                <path d="M7 10h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              <span class="trust-item__text">Zero follower counts</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="today-panel" aria-labelledby="today-title">
-      <div class="container">
-        <div class="today-panel__inner">
-          <div>
-            <p class="label label--accent">What you can do here today</p>
-            <h2 id="today-title">YES is currently a pilot preview with example listings and email-based interest.</h2>
-          </div>
-          <div class="today-panel__actions" role="list">
-            <a href="whats-on.html" role="listitem">Browse example events</a>
-            <a href="explore.html" role="listitem">Explore mock profiles</a>
-            <a href="contact.html" role="listitem">Ask a question</a>
-            <a href="early-access.html" role="listitem">Join the pilot list</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--small" id="pilot-faq" aria-labelledby="pilot-faq-title">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="label label--sage section-header__eyebrow">Pilot FAQ</p>
-          <h2 class="display-3 section-header__title" id="pilot-faq-title">What is real, what is example, and what happens next?</h2>
-          <p class="section-header__lead">YES is being shown as a pilot preview. These answers keep the current stage clear without making you read the whole site first.</p>
-        </div>
-        <div class="faq-grid reveal">
-          <article class="faq-card">
-            <h3 class="faq-card__title">Is YES live right now?</h3>
-            <p class="faq-card__text">YES is currently a pilot preview using example listings and email-based interest. It shows the service model before full accounts, payments, live RSVPs, or public member search are switched on.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-card__title">Are the events real?</h3>
-            <p class="faq-card__text">The listings are examples of the detail YES expects from events: cost, location, noise, group size, structure, support people, photos, and what interest means.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-card__title">Are the profiles public people?</h3>
-            <p class="faq-card__text">No. The profiles are mock examples. They show how YES could present preferences and access context without follower counts, dating-style ranking, or pressure to disclose a diagnosis.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-card__title">What happens if I click "I'm interested"?</h3>
-            <p class="faq-card__text">It opens an email draft to YES. It does not reserve a place unless an event clearly says RSVP is required. YES replies with practical information first and only shares details with a host when needed.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-card__title">Can I ask without joining?</h3>
-            <p class="faq-card__text">Yes. Questions are a valid first step. You can ask about access, support people, photos, arrival, leaving early, online options, or whether YES is likely to suit you.</p>
-          </article>
-          <article class="faq-card">
-            <h3 class="faq-card__title">Do I need a diagnosis?</h3>
-            <p class="faq-card__text">No. YES is designed with neurodivergent access in mind, but it is open to anyone who benefits from clearer expectations and more manageable ways to participate.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--small" aria-labelledby="journey-title">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="label label--accent section-header__eyebrow">Simple Path</p>
-          <h2 class="display-3 section-header__title" id="journey-title">I'm new. What happens first?</h2>
-          <p class="section-header__lead">You can move through YES in small steps. Nothing here requires an immediate commitment.</p>
-        </div>
-        <div class="journey-strip reveal">
-          <article class="journey-step"><span>1</span><h3>Start gently</h3><p>Use the First Time guide to check if YES feels like a fit.</p></article>
-          <article class="journey-step"><span>2</span><h3>Browse events</h3><p>Read access notes, group size, noise level, structure, and support-person details.</p></article>
-          <article class="journey-step"><span>3</span><h3>Ask a question</h3><p>Send a low-pressure question before deciding, especially if an access detail is missing.</p></article>
-          <article class="journey-step"><span>4</span><h3>Attend, save, or maybe</h3><p>Join quietly, bring someone where suitable, save for later, or choose Maybe Another Time.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHY + HOW -->
-    <section class="section section--raised home-tight" aria-labelledby="problem-title">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="label label--accent section-header__eyebrow">Why YES Exists</p>
-          <h2 class="display-3 section-header__title" id="problem-title">
-            Community can feel harder than it needs to.
-          </h2>
-          <p class="section-header__lead">
-            Some people need clear details before they show up. Some want quiet options. Some need to browse for a while before joining in. YES makes those needs normal, visible, and easy to respect.
-          </p>
-        </div>
-
-        <div class="problem-grid home-problem-grid">
-          <div class="problem-card reveal reveal-delay-1">
-            <span class="problem-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-            <h3 class="problem-card__title">Unclear expectations</h3>
-            <p class="problem-card__text">Event listings should say what the room feels like, how structured it is, whether you can leave early, and whether listening quietly is okay.</p>
-          </div>
-
-          <div class="problem-card reveal reveal-delay-2">
-            <span class="problem-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
-            <h3 class="problem-card__title">Join now or disappear</h3>
-            <p class="problem-card__text">YES makes room for maybe, later, online first, bring someone, ask a question, or come back when you have more capacity.</p>
-          </div>
-
-          <div class="problem-card reveal reveal-delay-3">
-            <span class="problem-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-4 6-4 6 8 12 4"/><path d="M2 18s3-4 6-4 6 8 12 4"/></svg></span>
-            <h3 class="problem-card__title">Overwhelming spaces</h3>
-            <p class="problem-card__text">Busy rooms, vague plans, unexpected photos, loud venues, and hidden social rules can make good events feel inaccessible.</p>
-          </div>
-        </div>
-
-        <div class="home-rhythm reveal">
-          <div class="home-rhythm__intro">
-            <p class="label label--sage">How YES Works</p>
-            <h3>A gentler rhythm of connection.</h3>
-            <p>YES gives people clear, practical ways to explore community without having to commit before they feel ready.</p>
-          </div>
-          <div class="home-rhythm__steps" aria-label="YES participation steps">
-            <div class="home-rhythm__step"><span>1</span><strong>Browse</strong><p>Start with events, resources, or the first-time guide.</p></div>
-            <div class="home-rhythm__step"><span>2</span><strong>Understand</strong><p>Check noise, group size, structure, access, and RSVP details.</p></div>
-            <div class="home-rhythm__step"><span>3</span><strong>Join your way</strong><p>Attend quietly, ask first, bring someone, or save it for later.</p></div>
-          </div>
-          <a href="how-it-works.html" class="btn-arrow">See how it works &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRODUCT DEPTH -->
-    <section class="section section--card home-tight" aria-labelledby="settings-title">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="label label--sage section-header__eyebrow">What Changes In Practice</p>
-          <h2 class="display-3 section-header__title" id="settings-title">YES gives people settings, not just slogans.</h2>
-          <p class="section-header__lead">The product idea is simple: let people show capacity, control visibility, and respond without turning silence into social damage.</p>
-        </div>
-
-        <div class="settings-showcase reveal">
-          <div class="settings-panel" aria-label="Example YES social battery settings">
-            <div class="settings-panel__header">
-              <div>
-                <p class="label label--accent">Today</p>
-                <h3>Social battery</h3>
-              </div>
-              <span class="settings-panel__status">Medium</span>
-            </div>
-
-            <div class="battery-control" aria-label="Social battery set to three out of five">
-              <span class="battery-control__bar active"></span>
-              <span class="battery-control__bar active"></span>
-              <span class="battery-control__bar active"></span>
-              <span class="battery-control__bar"></span>
-              <span class="battery-control__bar"></span>
-            </div>
-
-            <div class="settings-list">
-              <div class="settings-row">
-                <span>Show me lower-energy options first</span>
-                <strong>On</strong>
-              </div>
-              <div class="settings-row">
-                <span>Pause new invites when battery is low</span>
-                <strong>On</strong>
-              </div>
-              <div class="settings-row">
-                <span>Let others know delayed replies are normal</span>
-                <strong>Friends only</strong>
-              </div>
-              <div class="settings-row">
-                <span>Resurface saved plans</span>
-                <strong>When energy improves</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="settings-outcomes">
-            <article class="settings-outcome">
-              <span>1</span>
-              <h3>Events change order</h3>
-              <p>Low-capacity days show quieter, smaller, online, or nearby options first.</p>
-            </article>
-            <article class="settings-outcome">
-              <span>2</span>
-              <h3>Invites hold context</h3>
-              <p>Maybe Another Time keeps the invite alive without forcing a yes or a no.</p>
-            </article>
-            <article class="settings-outcome">
-              <span>3</span>
-              <h3>Profiles reduce guessing</h3>
-              <p>People can share preferences without disclosing a diagnosis or history.</p>
-            </article>
-            <article class="settings-outcome">
-              <span>4</span>
-              <h3>Hosts get better signals</h3>
-              <p>Questions and access notes help hosts improve events before anyone arrives.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="home-link-row">
-          <a href="profiles.html" class="btn btn--primary btn--large">See profile settings</a>
-          <a href="first-time.html" class="btn btn--ghost btn--large">Start with First Time</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRODUCT WALKTHROUGH -->
-    <section class="section section--card section--small home-tight" aria-labelledby="walkthrough-title">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="label label--accent section-header__eyebrow">A Plan Moving Through YES</p>
-          <h2 class="display-3 section-header__title" id="walkthrough-title">What actually happens after someone finds a plan.</h2>
-          <p class="section-header__lead">A real service has state changes. This is how one quiet craft session could move from browse, to interest, to maybe later, without anyone having to guess what silence means.</p>
-        </div>
-
-        <div class="walkthrough-grid reveal">
-          <article class="walkthrough-phone" aria-label="Example event state in YES">
-            <div class="walkthrough-phone__bar">
-              <span>YES</span>
-              <strong>Craft table</strong>
-            </div>
-            <div class="walkthrough-event">
-              <p class="label label--sage">Quiet creative session</p>
-              <h3>Bring a half-finished thing</h3>
-              <p>Small table, simple materials, no expectation to finish, and permission to sit quietly.</p>
-              <div class="walkthrough-event__facts">
-                <span>Noise: low</span>
-                <span>Group: 4-8</span>
-                <span>Cost: free</span>
-                <span>Photos: ask first</span>
-              </div>
-            </div>
-            <div class="walkthrough-actions" aria-label="Example response actions">
-              <span class="walkthrough-action walkthrough-action--primary">I'm interested</span>
-              <span class="walkthrough-action">Ask a question</span>
-              <span class="walkthrough-action">Save for later</span>
-              <span class="walkthrough-action walkthrough-action--soft">Maybe Another Time</span>
-            </div>
-            <div class="walkthrough-state">
-              <strong>Current state</strong>
-              <p>Saved. Resurface when social battery is medium or higher.</p>
-            </div>
-          </article>
-
-          <div class="walkthrough-steps">
-            <article class="walkthrough-step">
-              <span>1</span>
-              <div>
-                <h3>Ari checks the context</h3>
-                <p>The listing answers the things people usually have to ask: noise, group size, structure, cost, photos, support people, and whether leaving early is okay.</p>
-              </div>
-            </article>
-            <article class="walkthrough-step">
-              <span>2</span>
-              <div>
-                <h3>Interest does not book a place</h3>
-                <p>YES separates curiosity from commitment. The host sees aggregate interest, not a public promise that Ari will attend.</p>
-              </div>
-            </article>
-            <article class="walkthrough-step">
-              <span>3</span>
-              <div>
-                <h3>Questions stay practical</h3>
-                <p>If Ari asks about access, the message goes to the YES inbox first. Only useful event details are passed on where needed.</p>
-              </div>
-            </article>
-            <article class="walkthrough-step">
-              <span>4</span>
-              <div>
-                <h3>Maybe keeps the door open</h3>
-                <p>Maybe Another Time marks warmth without urgency. The plan can come back later without guilt, unread counts, or social penalty.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="cta-block cta-block--gradient" aria-labelledby="cta-title">
-      <div class="container--tight">
-        <p class="label label--accent cta-block__eyebrow">Start gently</p>
-        <h2 class="cta-block__title" id="cta-title">
-          Start wherever<br><em>feels easiest.</em>
-        </h2>
-        <p class="cta-block__lead">
-          Browse events, read what to expect, save something for later, or ask a question before deciding.
-        </p>
-
-        <div class="cta-actions">
-          <a href="calendar.html" class="btn btn--primary btn--large">Browse events</a>
-          <a href="contact.html" class="btn btn--ghost btn--large">Ask a question</a>
-        </div>
-
-        <p class="cta-block__note mt-3">
-          No pressure to sign up · support people welcome where event conditions allow
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a href="index.html" class="footer__brand-logo">YES<span style="color:var(--lavender)">.</span></a>
-          <p class="footer__brand-tagline">Connection without pressure. Designed with neurodivergent accessibility in mind, open to anyone who values flexible ways to participate.</p>
-        </div>
-
-        <div class="footer__col">
-          <p class="footer__col-title">Product</p>
-          <ul class="footer__links" role="list">
-            <li><a href="how-it-works.html" class="footer__link">How It Works</a></li>
-            <li><a href="features.html" class="footer__link">Features</a></li>
-            <li><a href="early-access.html" class="footer__link">Early Access</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__col">
-          <p class="footer__col-title">Who It's For</p>
-          <ul class="footer__links" role="list">
-            <li><a href="for-who.html#adhd" class="footer__link">ADHD</a></li>
-            <li><a href="for-who.html#autism" class="footer__link">Autism</a></li>
-            <li><a href="for-who.html#social-anxiety" class="footer__link">Social Anxiety</a></li>
-            <li><a href="for-who.html#executive-dysfunction" class="footer__link">Executive Dysfunction</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__col">
-          <p class="footer__col-title">Company</p>
-          <ul class="footer__links" role="list">
-            <li><a href="mission.html" class="footer__link">Our Mission</a></li>
-            <li><a href="mission.html#values" class="footer__link">Our Values</a></li>
-            <li><a href="accessibility.html" class="footer__link">Accessibility</a></li>
-            <li><a href="privacy.html" class="footer__link">Privacy</a></li>
-          </ul>
+    <div class="hero__inner">
+      <!-- copy -->
+      <div class="hero__copy">
+        <div class="hero__eyebrow rise"><span class="kicker kicker--on-dark"><span class="dot"></span>Browse first · join when you're ready</span></div>
+        <h1 class="hero__title rise" id="h1">
+          <span class="ln">A community</span>
+          <span class="ln">you can join</span>
+          <span class="ln"><span class="kw-slot"><span class="kw" id="kw">your way.</span></span></span>
+        </h1>
+        <p class="hero__lead rise">Find events, resources, and people that make connection feel clearer, calmer, and less pressured. <b>No diagnosis required.</b></p>
+        <div class="hero__cta rise">
+          <a href="whats-on.html" class="btn btn--cream btn--lg">See what's on <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="first-time.html" class="btn btn--outline btn--lg">First time here?</a>
         </div>
       </div>
 
-      <div class="footer__bottom">
-        <p class="footer__copy">© 2025 YES.com · All rights reserved</p>
-        <div class="footer__bottom-links">
-          <a href="privacy.html" class="footer__bottom-link">Privacy Policy</a>
-          <a href="terms.html" class="footer__bottom-link">Terms of Service</a>
-          <a href="accessibility.html" class="footer__bottom-link">Accessibility Statement</a>
+      <!-- interactive demo -->
+      <div class="hero__visual rise">
+        <div class="demo" role="group" aria-label="Set your social energy and watch events reorder">
+          <div class="demo__top">
+            <div class="demo__label"><span class="t">Try it · nothing is sent</span><strong>Set your energy</strong></div>
+            <span class="demo__val" id="dialVal">Medium</span>
+          </div>
+          <div class="seg" role="tablist" aria-label="Energy level">
+            <span class="seg__thumb" id="thumb"></span>
+            <button role="tab" aria-pressed="false" data-e="0">Low</button>
+            <button role="tab" aria-pressed="true"  data-e="1">Medium</button>
+            <button role="tab" aria-pressed="false" data-e="2">High</button>
+          </div>
+          <p class="demo__hint" id="dialHint"><b>Medium energy.</b> A balanced mix — smaller in-person plans and quiet online options, side by side.</p>
+          <div class="feed" id="feed" aria-live="polite" aria-label="Events reordered for your energy"></div>
+          <p class="demo__foot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 10l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Ordering only — YES never hides events or nudges you toward "yes."</p>
         </div>
       </div>
     </div>
-  </footer>
 
-  <!-- Screen reader only styles -->
-  <style>
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-      white-space: nowrap;
-      border: 0;
-    }
-  </style>
+    <hr class="rule">
+    <div class="hero__trust rise">
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 10l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Neuroinclusive</span>
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 10l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Your data stays yours</span>
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 10l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>No algorithmic pressure</span>
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 10l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Async by design</span>
+      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 10l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>No dark patterns, ever</span>
+    </div>
+  </div>
+</section>
 
-  <script>
-    // Nav scroll behaviour
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 20);
-    }, { passive: true });
+<!-- TRUST MARQUEE bridge -->
+<section class="trust" aria-label="What makes YES safer">
+  <div class="trust__mask">
+    <div class="marquee" id="marquee">
+      <span class="tpill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M7 10l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Neuroinclusive · no diagnosis required</span>
+      <span class="tpill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="14" height="8" rx="2"/><path d="M6 9V6a4 4 0 018 0v3"/></svg>Your data stays yours</span>
+      <span class="tpill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2l2.4 5.3L18 8l-4 3.9 1 5.6L10 15l-5 2.5 1-5.6L2 8l5.6-.7z" stroke-linejoin="round"/></svg>No algorithmic pressure</span>
+      <span class="tpill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h14M3 10h14M3 14h8" stroke-linecap="round"/></svg>Async by design</span>
+      <span class="tpill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M7 10l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>No dark patterns, ever</span>
+      <span class="tpill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h12v10H4z"/><path d="M7 9h6" stroke-linecap="round"/></svg>Zero follower counts</span>
+    </div>
+  </div>
+</section>
 
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.1 });
+<!-- WHY YES EXISTS -->
+<section class="sect" aria-labelledby="why-t">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker"><span class="dot"></span>Why YES exists</span>
+      <h2 id="why-t">Community can feel harder than it needs to.</h2>
+      <p>Some people need clear details before they show up. Some want quiet options. Some browse for a while before joining in. YES makes those needs normal, visible, and easy to respect.</p>
+    </div>
+    <div class="pgrid">
+      <article class="pcard rise">
+        <span class="pcard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <h3>Unclear expectations</h3>
+        <p>Listings should say what the room feels like, how structured it is, whether you can leave early, and whether listening quietly is okay.</p>
+      </article>
+      <article class="pcard rise">
+        <span class="pcard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></span>
+        <h3>Join now or disappear</h3>
+        <p>YES makes room for maybe, later, online-first, bring-someone, ask-a-question, or come back when you have more capacity.</p>
+      </article>
+      <article class="pcard rise">
+        <span class="pcard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-4 6-4 6 8 12 4"/><path d="M2 18s3-4 6-4 6 8 12 4"/></svg></span>
+        <h3>Overwhelming spaces</h3>
+        <p>Busy rooms, vague plans, unexpected photos, loud venues, and hidden social rules can make good events feel inaccessible.</p>
+      </article>
+    </div>
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    <div class="rhythm">
+      <div class="rhythm__track">
+        <div class="rstep rise"><div class="rstep__n">1</div><h4>Browse</h4><p>Start with events, resources, or the first-time guide — no account needed.</p></div>
+        <div class="rstep rise"><div class="rstep__n">2</div><h4>Understand</h4><p>Check noise, group size, structure, access, and what "interested" actually means.</p></div>
+        <div class="rstep rise"><div class="rstep__n">3</div><h4>Join your way</h4><p>Attend quietly, ask first, bring someone, or save it for later.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    // Ticker duplicate for seamless loop
-    const ticker = document.querySelector('.ticker');
-    if (ticker) {
-      ticker.innerHTML += ticker.innerHTML;
-    }
-  </script>
-  <script src="site.js"></script>
+<!-- LANGUAGE GROUPS -->
+<section class="sect langsec" id="languages" aria-labelledby="lang-t">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker kicker--sage"><span class="dot"></span>In every language</span>
+      <h2 id="lang-t">Set events in the language your group speaks.</h2>
+      <p>Community groups can host and browse events in their own language — with the same calm, clear access notes YES gives everyone. Pick a language to see how it looks.</p>
+    </div>
+
+    <div class="lang-rail" id="langRail" role="tablist" aria-label="Choose a language"></div>
+
+    <div class="lang-feature">
+      <div class="lang-hello">
+        <p class="lang-hello__k">Featured group language</p>
+        <p class="hi" id="langHi">Welcome</p>
+        <p class="rom" id="langRom">English</p>
+        <div class="stat">
+          <div><b id="langGroups">48</b><span>Community groups</span></div>
+          <div><b id="langEvents">120</b><span>Events this month</span></div>
+        </div>
+      </div>
+      <div class="lang-body">
+        <span class="kicker"><span class="dot"></span>Example host</span>
+        <div class="host">
+          <span class="av" id="langAv" aria-hidden="true">P</span>
+          <div>
+            <h4 id="langHost">Priya's circle</h4>
+            <p id="langEvent">Hosts a low-noise craft afternoon, run in English — with the same access notes: noise, group size, leave-early, and support people welcome.</p>
+          </div>
+        </div>
+        <div class="lang-cta">
+          <a href="whats-on.html" class="btn btn--primary" id="langBrowse">Browse English events</a>
+          <a href="contact.html" class="btn btn--ghost" id="langHostCta">Host an English group</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lang-grid" id="langGrid" aria-label="All supported languages"></div>
+
+    <p class="lang-note">Don't see your language? A YES group can start in any language — <a href="contact.html">ask us to add yours</a>.</p>
+  </div>
+</section>
+
+<!-- SETTINGS SHOWCASE -->
+<section class="sect sect--ink" aria-labelledby="set-t">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker kicker--on-dark"><span class="dot"></span>What changes in practice</span>
+      <h2 id="set-t">Settings, not slogans.</h2>
+      <p>Let people show capacity, control visibility, and respond without turning silence into social damage.</p>
+    </div>
+    <div class="showcase">
+      <div class="panel rise" aria-label="Example social battery settings">
+        <div class="panel__hd"><h3>Social battery</h3><span class="st">Medium · today</span></div>
+        <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <div class="srow"><span>Show lower-energy options first</span><strong>On</strong></div>
+        <div class="srow"><span>Pause new invites when battery is low</span><strong>On</strong></div>
+        <div class="srow"><span>Let others know delayed replies are normal</span><strong>Friends only</strong></div>
+        <div class="srow"><span>Resurface saved plans</span><strong>When energy improves</strong></div>
+      </div>
+      <div class="outcomes">
+        <div class="oc rise"><span class="oc__n">1</span><div><h4>Events change order</h4><p>Low-capacity days show quieter, smaller, online, or nearby options first.</p></div></div>
+        <div class="oc rise"><span class="oc__n">2</span><div><h4>Invites hold context</h4><p>"Maybe Another Time" keeps the invite alive without forcing a yes or a no.</p></div></div>
+        <div class="oc rise"><span class="oc__n">3</span><div><h4>Profiles reduce guessing</h4><p>People share preferences without disclosing a diagnosis or history.</p></div></div>
+        <div class="oc rise"><span class="oc__n">4</span><div><h4>Hosts get better signals</h4><p>Questions and access notes help hosts improve events before anyone arrives.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sect sect--raised" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker kicker--amber"><span class="dot"></span>Pilot FAQ</span>
+      <h2 id="faq-t">What's real, what's example, what's next?</h2>
+      <p>YES is a pilot preview using example listings and email-based interest. These answers keep the stage clear without making you read the whole site first.</p>
+    </div>
+    <div class="faq">
+      <details class="qa" open><summary class="qa__q">Is YES live right now?<span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>YES is currently a pilot preview using example listings and email-based interest. It shows the service model before full accounts, payments, live RSVPs, or public member search are switched on.</p></div></details>
+      <details class="qa"><summary class="qa__q">Are the events real?<span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>The listings are examples of the detail YES expects: cost, location, noise, group size, structure, support people, photos, and what interest means.</p></div></details>
+      <details class="qa"><summary class="qa__q">What happens if I click "I'm interested"?<span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>It opens an email draft to YES. It does not reserve a place unless an event clearly says RSVP is required. YES replies with practical information first and only shares details with a host when needed.</p></div></details>
+      <details class="qa"><summary class="qa__q">Do I need a diagnosis?<span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>No. YES is designed with neurodivergent access in mind, but it's open to anyone who benefits from clearer expectations and more manageable ways to participate.</p></div></details>
+      <details class="qa"><summary class="qa__q">How does YES stay free of pressure — and pay for itself?<span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>YES is free for individuals and stays that way. It's funded by the organisations that want their communities to take part — local councils, universities, support providers, and wellbeing programs — plus optional pay-what-you-can member support. No ads, no selling data, no engagement targets. Because no one pays to reach you, nothing on YES is built to keep you scrolling or push you to attend. <a href="mission.html#funding" style="color:var(--lav);font-weight:600;border-bottom:1px solid rgba(75,59,99,.45)">How YES is funded →</a></p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" aria-labelledby="cta-t">
+  <div class="final__bg" aria-hidden="true"></div>
+  <div class="wrap wrap--tight">
+    <span class="kicker kicker--on-dark"><span class="dot"></span>Start gently</span>
+    <h2 id="cta-t">Start wherever<br><em>feels easiest.</em></h2>
+    <p>Browse events, read what to expect, save something for later, or ask a question before deciding.</p>
+    <div class="final__cta">
+      <a href="calendar.html" class="btn btn--cream btn--lg">Browse events</a>
+      <a href="contact.html" class="btn btn--outline btn--lg">Ask a question</a>
+    </div>
+    <p class="final__note">No pressure to sign up · support people welcome where event conditions allow</p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a href="index.html" class="brand">YES<span class="d" aria-hidden="true"></span></a>
+        <p class="foot__tag">Connection without pressure. Designed with neurodivergent accessibility in mind, open to anyone who values flexible ways to participate.</p>
+      </div>
+      <div class="foot__col"><h5>Product</h5><a href="how-it-works.html">How It Works</a><a href="features.html">Features</a><a href="host.html">Host an event</a><a href="early-access.html">Early Access</a></div>
+      <div class="foot__col"><h5>Who it's for</h5><a href="for-who.html#adhd">ADHD</a><a href="for-who.html#autism">Autism</a><a href="for-who.html#social-anxiety">Social Anxiety</a><a href="for-who.html#executive-dysfunction">Executive Dysfunction</a></div>
+      <div class="foot__col"><h5>Company</h5><a href="mission.html">Our Mission</a><a href="safety.html">Trust &amp; Safety</a><a href="accessibility.html">Accessibility</a><a href="privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot__bot">
+      <p>© 2026 YES.com · Connection without pressure.</p>
+      <div class="lks"><a href="safety.html">Safety</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* Nav scroll state + progress */
+  var nav=document.getElementById('nav'), prog=document.getElementById('prog'), lastY=window.scrollY;
+  function onScroll(){
+    var y=window.scrollY;
+    nav.classList.toggle('is-scrolled', y>16);
+    // Auto-hide: tuck away when scrolling down, reveal when scrolling up or near top.
+    if(y>220 && y>lastY+4) nav.classList.add('nav-tuck');
+    else if(y<lastY-4 || y<220) nav.classList.remove('nav-tuck');
+    lastY=y;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.setProperty('--p', h>0 ? (y/h).toFixed(4) : 0);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* Hero reveal — resilient to rAF throttling */
+  var hero=document.getElementById('hero');
+  function showHero(){ hero.classList.add('is-in'); }
+  requestAnimationFrame(showHero); setTimeout(showHero,300);
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rise').forEach(function(el,i){
+    if(el.closest('.hero__copy')) return;
+    el.style.transitionDelay=(Math.min(i%4,3)*0.08)+'s';
+    io.observe(el);
+  });
+  function revealAll(){ showHero(); document.querySelectorAll('.rise').forEach(function(el){el.classList.add('in');}); }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ showHero(); } });
+  setTimeout(revealAll,2600);
+
+  /* Kinetic rotating word */
+  var kw=document.getElementById('kw');
+  if(kw && !reduce){
+    var words=['your way.','your pace.','your energy.','quietly.'], wi=0;
+    setInterval(function(){
+      if(document.hidden) return;
+      kw.classList.add('swap');
+      setTimeout(function(){ wi=(wi+1)%words.length; kw.textContent=words[wi]; kw.classList.remove('swap'); },500);
+    },2800);
+  }
+
+  /* Trust marquee dup */
+  var mq=document.getElementById('marquee');
+  if(mq && !reduce){ mq.innerHTML+=mq.innerHTML; }
+
+  /* Mobile drawer */
+  var burger=document.getElementById('burger'), drawer=document.getElementById('drawer'), dx=document.getElementById('drawerX');
+  function setDrawer(o){drawer.classList.toggle('open',o);drawer.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';}
+  burger.addEventListener('click',function(){setDrawer(true);});
+  dx.addEventListener('click',function(){setDrawer(false);});
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setDrawer(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false);});
+
+  /* FAQ accordion */
+  document.querySelectorAll('details.qa').forEach(function(d){
+    var a=d.querySelector('.qa__a');
+    if(!d.open) a.style.height='0px'; else requestAnimationFrame(function(){a.style.height='auto';});
+    d.querySelector('summary').addEventListener('click',function(e){
+      e.preventDefault();
+      var opening=!d.open;
+      if(opening){document.querySelectorAll('details.qa[open]').forEach(function(o){if(o!==d){o.open=false;o.querySelector('.qa__a').style.height='0px';}});}
+      d.open=opening;
+      if(reduce){a.style.height=opening?'auto':'0px';return;}
+      if(opening){a.style.height=a.scrollHeight+'px';} else {a.style.height=a.scrollHeight+'px';requestAnimationFrame(function(){a.style.height='0px';});}
+    });
+    a.addEventListener('transitionend',function(){if(d.open)a.style.height='auto';});
+  });
+
+  /* ===== ENERGY DEMO ===== */
+  var events=[
+    {t:'Quiet craft table',g:'🧶',cost:1,noise:'low',mode:'in person'},
+    {t:'Virtual watch party',g:'🎬',cost:1,noise:'low',mode:'online'},
+    {t:'Slow morning walk',g:'🌿',cost:1,noise:'low',mode:'in person'},
+    {t:'Board games evening',g:'🎲',cost:2,noise:'medium',mode:'in person'},
+    {t:'Community potluck',g:'🍲',cost:3,noise:'high',mode:'in person'},
+    {t:'Open mic night',g:'🎤',cost:3,noise:'high',mode:'in person'}
+  ];
+  var levels=[
+    {val:'Low',    hint:'<b>Low energy.</b> YES floats the quietest, smallest, come-and-go plans up — including online, so you can join from home.', col:'var(--sage-2)'},
+    {val:'Medium', hint:'<b>Medium energy.</b> A balanced mix — smaller in-person plans and quiet online options, side by side.',                  col:'var(--lav-3)'},
+    {val:'High',   hint:'<b>High energy.</b> Livelier, larger, in-person gatherings move up — the quiet plans stay right here whenever you want them.', col:'var(--amber-2)'}
+  ];
+  var feed=document.getElementById('feed'), cur=1, nodes={}, demoReady=false;
+  events.forEach(function(ev,i){
+    var el=document.createElement('div'); el.className='hev'; el.dataset.i=i;
+    el.innerHTML='<span class="hev__g">'+ev.g+'</span>'+
+      '<span class="hev__t">'+ev.t+'</span>'+
+      '<span class="hev__s"><span class="hev__fit">✓ good today</span><span class="hev__bars"><i></i><i></i><i></i></span></span>';
+    feed.appendChild(el); nodes[i]=el;
+  });
+  function score(ev,lvl){
+    var d=Math.abs(ev.cost-(lvl+1)), s=3-d;
+    if(lvl===0 && ev.mode==='online') s+=1;
+    return Math.max(1,Math.min(3,s));
+  }
+  function render(lvl){
+    var L=levels[lvl];
+    document.getElementById('dialVal').textContent=L.val;
+    document.getElementById('dialVal').style.color=L.col;
+    document.getElementById('dialHint').innerHTML=L.hint;
+    document.getElementById('thumb').style.transform='translateX('+(lvl*100)+'%)';
+    document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.e==lvl);});
+
+    // Snap any in-flight cards to rest first, so rapid clicks can't stack transforms.
+    Object.keys(nodes).forEach(function(k){ nodes[k].style.transition='none'; nodes[k].style.transform=''; });
+    var first={}; Object.keys(nodes).forEach(function(k){first[k]=nodes[k].getBoundingClientRect().top;});
+    var order=events.map(function(ev,i){return {i:i,s:score(ev,lvl)};}).sort(function(a,b){return b.s-a.s || a.i-b.i;});
+    order.forEach(function(o){ feed.appendChild(nodes[o.i]); });
+    order.forEach(function(o,rank){
+      var el=nodes[o.i];
+      el.classList.toggle('top',rank===0);
+      el.querySelectorAll('.hev__bars i').forEach(function(b,bi){b.classList.toggle('on',bi<o.s);});
+      el.querySelector('.hev__fit').classList.toggle('show',o.s>=3);
+    });
+    if(reduce||!demoReady) return; // no FLIP shuffle on initial load — only animate on interaction
+    Object.keys(nodes).forEach(function(k){
+      var el=nodes[k], last=el.getBoundingClientRect().top, dy=first[k]-last;
+      if(!dy) return;
+      el.style.transition='none'; el.style.transform='translateY('+dy+'px)';
+      requestAnimationFrame(function(){ el.style.transition='transform .55s cubic-bezier(.22,1,.36,1)'; el.style.transform=''; });
+    });
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click',function(){cur=+b.dataset.e;render(cur);}); });
+  document.querySelector('.seg').addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); cur=(cur+(e.key==='ArrowRight'?1:2))%3; render(cur); document.querySelectorAll('.seg button')[cur].focus(); }
+  });
+  render(1);
+  demoReady=true; // enable FLIP animation for subsequent (user-driven) changes
+
+  /* ===== LANGUAGE GROUPS ===== */
+  var LANGS=[
+    {label:'English',      sub:'',              mono:'A', hi:'Welcome',        rom:'English',                    groups:48, events:120, host:'Priya',  event:'a low-noise craft afternoon'},
+    {label:'Español',      sub:'Spanish',       mono:'Ñ', hi:'¡Hola!',         rom:'Hola · Bienvenidos',         groups:31, events:74,  host:'Mateo',  event:'a slow Sunday walk & chat'},
+    {label:'中文',          sub:'Mandarin',      mono:'中', hi:'欢迎',           rom:'Huānyíng',                   groups:27, events:65,  host:'Wei',    event:'a quiet tea & board-games night'},
+    {label:'العربية',      sub:'Arabic',        mono:'ع', hi:'أهلاً وسهلاً',    rom:'Ahlan wa sahlan',            groups:22, events:53,  host:'Layla',  event:'a calm evening gathering'},
+    {label:'Tiếng Việt',   sub:'Vietnamese',    mono:'V', hi:'Chào mừng',      rom:'Chào mừng',                  groups:18, events:44,  host:'Anh',    event:'a morning garden meetup'},
+    {label:'Ελληνικά',     sub:'Greek',         mono:'Ω', hi:'Καλώς ήρθατε',   rom:'Kalós írthate',              groups:12, events:28,  host:'Sofia',  event:'a relaxed coffee catch-up'},
+    {label:'Auslan',       sub:'Sign language', mono:'👋', hi:'Signed hello',   rom:'Visual-first, fully signed', groups:15, events:37,  host:'Jordan', event:'a fully-signed social'},
+    {label:'Easy English', sub:'Plain language',mono:'○', hi:'A warm hello',   rom:'Short words. Clear steps.',  groups:20, events:49,  host:'Sam',    event:'a step-by-step first visit'}
+  ];
+  var rail=document.getElementById('langRail'), grid=document.getElementById('langGrid');
+  var el={hi:'langHi',rom:'langRom',groups:'langGroups',events:'langEvents',av:'langAv',host:'langHost',
+          event:'langEvent',browse:'langBrowse',hostCta:'langHostCta'};
+  Object.keys(el).forEach(function(k){el[k]=document.getElementById(el[k]);});
+  var langCur=0;
+
+  if(rail && grid){
+    LANGS.forEach(function(L,i){
+      var chip=document.createElement('button');
+      chip.className='lchip'; chip.setAttribute('role','tab'); chip.setAttribute('aria-pressed', i===0);
+      chip.innerHTML='<span class="mono" aria-hidden="true">'+L.mono+'</span>'+L.label+(L.sub?' <small>'+L.sub+'</small>':'');
+      chip.addEventListener('click',function(){selectLang(i);});
+      rail.appendChild(chip);
+
+      var card=document.createElement('button');
+      card.className='lgcard'; card.setAttribute('aria-pressed', i===0);
+      card.innerHTML='<span class="mono" aria-hidden="true">'+L.mono+'</span><span><b>'+L.label+'</b><small>'+L.groups+' groups · '+L.events+' events</small></span>';
+      card.addEventListener('click',function(){selectLang(i);});
+      grid.appendChild(card);
+    });
+  }
+
+  function animNum(node,to){
+    var from=parseInt(node.textContent,10)||0; node.textContent=to;
+    if(reduce||from===to) return;
+    var t0=null,dur=420,tok=(node._tok=(node._tok||0)+1);
+    function step(t){ if(node._tok!==tok) return; if(!t0)t0=t;
+      var p=Math.min(1,(t-t0)/dur); node.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(step); else node.textContent=to; }
+    requestAnimationFrame(step);
+  }
+
+  function selectLang(i){
+    langCur=i; var L=LANGS[i];
+    if(!reduce){ el.hi.style.opacity='0'; el.rom.style.opacity='0'; }
+    setTimeout(function(){
+      el.hi.textContent=L.hi; el.rom.textContent=L.rom;
+      el.hi.style.opacity=''; el.rom.style.opacity='';
+    }, reduce?0:180);
+    animNum(el.groups,L.groups); animNum(el.events,L.events);
+    el.av.textContent=L.host.charAt(0);
+    el.host.textContent=L.host+"'s circle";
+    el.event.textContent='Hosts '+L.event+', run in '+L.label+' — with the same access notes: noise, group size, leave-early, and support people welcome.';
+    el.browse.textContent='Browse '+L.label+' events';
+    el.hostCta.textContent='Host '+ (/^[AEIOU]/.test(L.label)?'an ':'a ') +L.label+' group';
+    rail.querySelectorAll('.lchip').forEach(function(c,ci){c.setAttribute('aria-pressed',ci===i);});
+    grid.querySelectorAll('.lgcard').forEach(function(c,ci){c.setAttribute('aria-pressed',ci===i);});
+  }
+  selectLang(0);
+})();
+</script>
 </body>
 </html>
